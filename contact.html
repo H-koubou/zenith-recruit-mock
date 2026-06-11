@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お問い合わせ｜ZENITH求人</title>
+<meta name="description" content="ZENITH求人へのお問い合わせページ。お仕事をお探しの方のご相談、店舗様の掲載のご相談、その他のお問い合わせを受け付けています。LINEでのご相談も可能です。">
+<link rel="canonical" href="https://example.com/contact">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        pink: '#EF7299', pinkdeep: '#E14C7E', pinkdark: '#C73A6A',
+        pinkpale: '#FDF0F5', pinkline: '#F6CBDB',
+        mint: '#3EC9B0', mintpale: '#EAF9F6',
+        ink: '#3A3A3A', sub: '#888888', line: '#E8E8E8', graybg: '#F5F4F4',
+        outline: '#E6DDE1', err: '#D93544',
+      },
+      fontWeight: { 500:'500', 700:'700', 900:'900' },
+      maxWidth: { col: '720px' },
+    }
+  }
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  :root{ --pink:#EF7299; --pinkdeep:#E14C7E; }
+  *{ -webkit-font-smoothing:antialiased; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Noto Sans JP',sans-serif; color:#3A3A3A; background:#FAF8F9; font-size:14px; }
+  ::selection{ background:var(--pink); color:#fff; }
+  [x-cloak]{ display:none!important; }
+  .elev-1{ box-shadow:0 1px 2px rgba(60,30,45,.12), 0 1px 3px 1px rgba(60,30,45,.08); }
+  .elev-2{ box-shadow:0 1px 2px rgba(60,30,45,.12), 0 2px 6px 2px rgba(60,30,45,.10); }
+  .elev-3{ box-shadow:0 4px 8px 3px rgba(60,30,45,.12), 0 1px 3px rgba(60,30,45,.16); }
+  .ripple{ position:relative; overflow:hidden; }
+  .ripple .rp{ position:absolute; border-radius:50%; background:currentColor; opacity:.18; transform:scale(0); animation:rp .5s ease-out forwards; pointer-events:none; }
+  @keyframes rp{ to{ transform:scale(2.6); opacity:0; } }
+  .btn-filled{ background:var(--pinkdeep); color:#fff; transition:.2s; }
+  .btn-filled:hover{ background:#C73A6A; box-shadow:0 2px 6px rgba(199,58,106,.4); }
+  .btn-line{ background:#06C755; color:#fff; transition:.2s; }
+  .btn-line:hover{ opacity:.9; }
+
+  .tf input, .tf textarea{
+    width:100%; background:#fff; border:1px solid #D8CDD2; border-radius:10px;
+    padding:13px 14px; font-size:14px; transition:border .2s, box-shadow .2s; outline:none;
+  }
+  .tf input:focus, .tf textarea:focus{ border-color:var(--pinkdeep); box-shadow:0 0 0 1px var(--pinkdeep); }
+  .tf.error input, .tf.error textarea{ border-color:#D93544; box-shadow:0 0 0 1px #D93544; }
+  .tf-label{ font-size:12px; font-weight:700; color:#5B4A52; display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+  .req{ background:var(--pinkdeep); color:#fff; font-size:9px; font-weight:700; border-radius:4px; padding:1px 5px; }
+  .opt{ background:#EEE7EA; color:#8A7A81; font-size:9px; font-weight:700; border-radius:4px; padding:1px 5px; }
+  .tf-err{ font-size:11px; color:#D93544; font-weight:500; margin-top:4px; }
+
+  .typecard{ border:2px solid #E6DDE1; background:#fff; transition:.2s; cursor:pointer; }
+  .typecard:hover{ border-color:var(--pink); }
+  .typecard.on{ border-color:var(--pinkdeep); background:#FDF0F5; }
+
+  @keyframes pop{ 0%{ transform:scale(.4); opacity:0 } 70%{ transform:scale(1.12) } 100%{ transform:scale(1); opacity:1 } }
+  .pop{ animation:pop .5s cubic-bezier(.2,.7,.3,1.2) both; }
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"ZENITH求人 トップ","item":"https://example.com/"},
+    {"@type":"ListItem","position":2,"name":"お問い合わせ","item":"https://example.com/contact"}
+  ]
+}
+</script>
+</head>
+<body x-data="page()" :class="{ 'overflow-hidden': menu }">
+
+<!-- ============ HEADER ============ -->
+<header class="bg-white sticky top-0 z-50 transition-shadow" :class="scrolled ? 'elev-2' : 'border-b border-line'">
+  <div class="max-w-[1080px] mx-auto px-4 h-[58px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 ripple rounded-lg px-1" @click="rip($event)">
+      <img src="assets/logo/logo.svg" alt="ZENITH求人 - 大阪のナイトワーク求人" class="h-10 w-auto">
+      <span class="leading-tight">
+        <span class="block text-[10px] text-sub">大阪のナイトワーク求人</span>
+        <span class="block text-[13px] font-900 tracking-wide text-ink">ZENITH<span class="text-pinkdeep">求人</span></span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-[12px] font-500 text-ink" aria-label="グローバルナビゲーション">
+      <a href="jobs.html" class="hover:text-pinkdeep transition">求人を探す</a>
+      <a href="guide.html" class="hover:text-pinkdeep transition">はじめての方へ</a>
+      <a href="taiken.html" class="hover:text-pinkdeep transition">体験入店とは</a>
+      <a href="genres.html" class="hover:text-pinkdeep transition">業種解説</a>
+      <a href="news.html" class="hover:text-pinkdeep transition">お知らせ</a>
+      <a href="shops.html" class="hover:text-pinkdeep transition">店舗様へ</a>
+    </nav>
+    <button @click="menu=true" class="flex flex-col items-center justify-center w-12 h-10 text-pinkdeep ripple rounded-lg" aria-label="メニューを開く">
+      <svg width="20" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18"/></svg>
+      <span class="text-[9px] font-700 mt-0.5">MENU</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ DRAWER ============ -->
+<div x-show="menu" x-transition.opacity x-cloak class="fixed inset-0 z-[60] bg-black/40" @click.self="menu=false">
+  <div class="absolute right-0 top-0 bottom-0 w-[300px] bg-white overflow-y-auto elev-3" x-show="menu" x-transition:enter="transition transform .3s" x-transition:enter-start="translate-x-full">
+    <div class="flex justify-between items-center px-5 py-4 border-b border-line">
+      <img src="assets/logo/logo.svg" alt="ZENITH" class="h-9">
+      <button @click="menu=false" class="text-sub p-2 ripple rounded-full" aria-label="メニューを閉じる"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    </div>
+    <nav class="text-[13px] font-500 py-2">
+      <a href="index.html" class="block px-5 py-3 hover:bg-pinkpale transition">トップページ</a>
+      <a href="jobs.html" class="block px-5 py-3 hover:bg-pinkpale transition">求人を探す</a>
+      <a href="keep.html" class="block px-5 py-3 hover:bg-pinkpale transition">キープした求人</a>
+      <a href="history.html" class="block px-5 py-3 hover:bg-pinkpale transition">閲覧履歴</a>
+      <a href="guide.html" class="block px-5 py-3 hover:bg-pinkpale transition">はじめての方へ（ご利用ガイド）</a>
+      <a href="taiken.html" class="block px-5 py-3 hover:bg-pinkpale transition">体験入店とは</a>
+      <a href="genres.html" class="block px-5 py-3 hover:bg-pinkpale transition">業種解説</a>
+      <a href="news.html" class="block px-5 py-3 hover:bg-pinkpale transition">お知らせ</a>
+      <a href="shops.html" class="block px-5 py-3 hover:bg-pinkpale transition">店舗様へ（掲載のご案内）</a>
+      <a href="men.html" class="block px-5 py-3 hover:bg-pinkpale transition"><span class="text-[#2D7DE0] font-700">♂ 黒服・男性スタッフ求人</span></a>
+      <a href="company.html" class="block px-5 py-3 hover:bg-pinkpale transition">運営者情報</a>
+      <a href="contact.html" class="block px-5 py-3 bg-pinkpale text-pinkdeep font-700">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+  <div class="max-w-col mx-auto px-4">
+
+    <!-- パンくず -->
+    <nav aria-label="パンくずリスト" class="pt-3">
+      <ol class="flex items-center gap-1.5 text-[11px] text-sub">
+        <li><a href="index.html" class="hover:text-pinkdeep">トップ</a></li>
+        <li aria-hidden="true">›</li>
+        <li class="text-ink font-500" aria-current="page">お問い合わせ</li>
+      </ol>
+    </nav>
+
+    <header class="mt-4">
+      <h1 class="text-[20px] font-900">お問い合わせ</h1>
+      <p class="text-[12px] text-sub leading-relaxed mt-1.5">ご質問・ご相談はお気軽にどうぞ。<strong class="text-ink">1営業日以内</strong>にご返信いたします。</p>
+    </header>
+
+    <!-- LINE誘導（求職者向けの最短ルート） -->
+    <a href="#" class="mt-4 flex items-center gap-3.5 bg-white border-2 border-[#06C755]/40 rounded-xl elev-1 p-4 hover:border-[#06C755] transition ripple" @click="rip($event)">
+      <span class="w-11 h-11 rounded-full bg-[#06C755] grid place-items-center flex-none">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 5.69 2 10.23c0 4.07 3.58 7.48 8.42 8.12.33.07.78.22.89.5.1.26.07.66.03.92l-.14.86c-.04.26-.2 1.02.89.56s5.9-3.48 8.05-5.95C21.6 13.6 22 11.97 22 10.23 22 5.69 17.52 2 12 2z"/></svg>
+      </span>
+      <span class="min-w-0">
+        <span class="block text-[13px] font-900">お仕事のご相談はLINEが早くて便利♪</span>
+        <span class="block text-[11px] text-sub mt-0.5">「どんなお店が合う？」「時給の相場は？」など、なんでも気軽に聞いてください。</span>
+      </span>
+      <svg class="flex-none text-[#06C755] ml-auto" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 2l5 5-5 5"/></svg>
+    </a>
+
+    <!-- フォーム -->
+    <section class="mt-4 bg-white rounded-xl elev-1 p-5 sm:p-6 mb-10">
+      <form x-show="!sent" class="space-y-5" novalidate @submit.prevent="submit()">
+
+        <!-- 種別 -->
+        <div>
+          <p class="tf-label">お問い合わせの種別<span class="req">必須</span></p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" class="typecard ripple rounded-xl p-3.5 text-center" :class="{on: f.type==='求職者'}" @click="rip($event); f.type='求職者'">
+              <svg class="mx-auto" width="20" height="20" viewBox="0 0 24 24" :fill="f.type==='求職者' ? '#E14C7E' : '#B8A8AF'"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              <span class="block text-[11px] font-700 mt-1.5">お仕事を<br>お探しの方</span>
+            </button>
+            <button type="button" class="typecard ripple rounded-xl p-3.5 text-center" :class="{on: f.type==='店舗様'}" @click="rip($event); f.type='店舗様'">
+              <svg class="mx-auto" width="20" height="20" viewBox="0 0 24 24" :fill="f.type==='店舗様' ? '#E14C7E' : '#B8A8AF'"><path d="M4 21V9l8-6 8 6v12h-6v-7h-4v7H4z"/></svg>
+              <span class="block text-[11px] font-700 mt-1.5">店舗様<br>（掲載のご相談）</span>
+            </button>
+            <button type="button" class="typecard ripple rounded-xl p-3.5 text-center" :class="{on: f.type==='その他'}" @click="rip($event); f.type='その他'">
+              <svg class="mx-auto" width="20" height="20" viewBox="0 0 24 24" :fill="f.type==='その他' ? '#E14C7E' : '#B8A8AF'"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm-1-7h2v2h-2v-2zm2.07-4.25c-.9.65-1.07 1.07-1.07 2.25h-2c0-1.75.55-2.6 1.69-3.42.74-.53 1.06-.98 1.06-1.83 0-.97-.78-1.75-1.75-1.75S9.25 6.78 9.25 7.75h-2C7.25 5.68 8.93 4 11 4s3.75 1.68 3.75 3.75c0 1.45-.6 2.31-1.68 3z"/></svg>
+              <span class="block text-[11px] font-700 mt-1.5">その他の<br>お問い合わせ</span>
+            </button>
+          </div>
+          <p class="tf-err" x-show="t.type && errs.type" x-text="errs.type" x-cloak></p>
+          <p class="text-[10px] text-sub mt-2" x-show="f.type==='店舗様'" x-cloak>💡 掲載の詳しいご案内は<a href="shops.html" class="text-pinkdeep underline">店舗様向けページ</a>もご覧ください。</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="tf" :class="{error: t.name && errs.name}">
+            <label for="c-name" class="tf-label">お名前<span class="req">必須</span></label>
+            <input id="c-name" type="text" x-model.trim="f.name" @blur="t.name=true" :placeholder="f.type==='店舗様' ? '例）店舗名＋ご担当者名' : '例）山田 はな（ニックネーム可）'">
+            <p class="tf-err" x-show="t.name && errs.name" x-text="errs.name" x-cloak></p>
+          </div>
+          <div class="tf" :class="{error: t.contact && errs.contact}">
+            <label for="c-contact" class="tf-label">電話番号またはメール<span class="req">必須</span></label>
+            <input id="c-contact" type="text" x-model.trim="f.contact" @blur="t.contact=true" placeholder="例）090-1234-5678">
+            <p class="tf-err" x-show="t.contact && errs.contact" x-text="errs.contact" x-cloak></p>
+          </div>
+        </div>
+
+        <div class="tf" :class="{error: t.msg && errs.msg}">
+          <label for="c-msg" class="tf-label">お問い合わせ内容<span class="req">必須</span></label>
+          <textarea id="c-msg" rows="5" x-model.trim="f.msg" @blur="t.msg=true" placeholder="ご質問・ご相談の内容をご記入ください。"></textarea>
+          <p class="tf-err" x-show="t.msg && errs.msg" x-text="errs.msg" x-cloak></p>
+        </div>
+
+        <label class="flex items-start gap-3 cursor-pointer">
+          <input type="checkbox" x-model="f.agree" @change="t.agree=true" class="mt-0.5 w-[18px] h-[18px] accent-[#E14C7E]">
+          <span class="text-[12px] leading-relaxed"><a href="privacy.html" class="text-pinkdeep underline">プライバシーポリシー</a>に同意します。</span>
+        </label>
+        <p class="tf-err -mt-3" x-show="t.agree && errs.agree" x-text="errs.agree" x-cloak></p>
+
+        <!-- reCAPTCHA プレースホルダー（実装時: Google reCAPTCHA v3） -->
+        <div class="border border-line rounded-lg bg-graybg/60 px-4 py-3 flex items-center gap-3 text-[11px] text-sub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#9AA0A6"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          reCAPTCHA によりスパムから保護されています（実装時に設置）
+        </div>
+
+        <button type="submit" class="btn-filled ripple w-full rounded-full py-4 text-[14px] font-700" @click="rip($event)">送信する</button>
+      </form>
+
+      <div x-show="sent" x-cloak class="text-center py-8">
+        <span class="pop inline-grid place-items-center w-14 h-14 rounded-full bg-mintpale">
+          <svg width="26" height="26" fill="none" stroke="#3EC9B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14l5.5 5.5L21 8"/></svg>
+        </span>
+        <p class="text-[15px] font-900 mt-3">お問い合わせを受け付けました</p>
+        <p class="text-[12px] text-sub mt-2">1営業日以内にご返信いたします。<br>お急ぎの場合はLINEでのご相談もご利用ください。</p>
+        <a href="index.html" class="inline-block mt-5 text-[12px] font-700 text-pinkdeep border border-pinkline rounded-full px-6 py-2.5 hover:bg-pinkpale transition">トップページへ戻る</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-white border-t border-line pb-8">
+  <div class="max-w-col mx-auto px-4 pt-8">
+    <div class="text-center">
+      <img src="assets/logo/logo.svg" alt="ZENITH" class="h-12 mx-auto">
+      <p class="text-[10px] text-sub mt-2">大阪・北新地のナイトワーク求人「ZENITH求人」</p>
+    </div>
+    <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-5 text-[11px] text-sub" aria-label="フッターナビゲーション">
+      <a href="guide.html" class="hover:text-pinkdeep">はじめての方へ</a>
+      <a href="taiken.html" class="hover:text-pinkdeep">体験入店とは</a>
+      <a href="genres.html" class="hover:text-pinkdeep">業種解説</a>
+      <a href="news.html" class="hover:text-pinkdeep">お知らせ</a>
+      <a href="shops.html" class="hover:text-pinkdeep">店舗様へ</a>
+      <a href="men.html" class="hover:text-pinkdeep">男性スタッフ求人</a>
+      <a href="company.html" class="hover:text-pinkdeep">運営者情報</a>
+      <a href="contact.html" class="hover:text-pinkdeep">お問い合わせ</a>
+      <a href="privacy.html" class="hover:text-pinkdeep">プライバシーポリシー</a>
+      <a href="terms.html" class="hover:text-pinkdeep">利用規約</a>
+    </nav>
+    <p class="text-center text-[10px] text-sub/80 mt-6">© 2026 ZENITH Inc. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+function page(){
+  return {
+    scrolled:false, menu:false, sent:false,
+    f:{ type:'', name:'', contact:'', msg:'', agree:false },
+    t:{ type:false, name:false, contact:false, msg:false, agree:false },
+    get errs(){
+      const e={};
+      if(!this.f.type) e.type='種別を選択してください';
+      if(!this.f.name) e.name='お名前を入力してください';
+      if(!this.f.contact) e.contact='ご連絡先を入力してください';
+      if(!this.f.msg) e.msg='お問い合わせ内容を入力してください';
+      if(!this.f.agree) e.agree='プライバシーポリシーへの同意が必要です';
+      return e;
+    },
+    submit(){
+      Object.keys(this.t).forEach(k=>this.t[k]=true);
+      if(Object.keys(this.errs).length) return;
+      // 実装時: Laravel POST → 管理者通知メール + 自動返信
+      this.sent=true; window.scrollTo({top:0});
+    },
+    rip(e){
+      const t = e.currentTarget; if(!t) return;
+      const r = t.getBoundingClientRect();
+      const d = Math.max(r.width, r.height);
+      const s = document.createElement('span');
+      s.className='rp';
+      s.style.width=s.style.height=d+'px';
+      s.style.left=(e.clientX-r.left-d/2)+'px';
+      s.style.top=(e.clientY-r.top-d/2)+'px';
+      t.appendChild(s);
+      setTimeout(()=>s.remove(), 550);
+    },
+    init(){ window.addEventListener('scroll',()=>{ this.scrolled = window.scrollY > 10 }); }
+  }
+}
+</script>
+</body>
+</html>
+</content>

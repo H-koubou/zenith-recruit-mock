@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- SEO: 応募フォームは noindex が正解（重複・薄いコンテンツを避け、クロールバジェットを一覧/詳細に集中させる） -->
+<meta name="robots" content="noindex,follow">
+<title>Club LUMINA（ルミナ）に応募する｜ZENITH求人</title>
+<meta name="description" content="Club LUMINA（北新地・会員制クラブ）への応募フォーム。30秒で入力完了。体験入店のご希望日もあわせてお送りいただけます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        pink: '#EF7299', pinkdeep: '#E14C7E', pinkdark: '#C73A6A',
+        pinkpale: '#FDF0F5', pinkline: '#F6CBDB',
+        mint: '#3EC9B0', mintpale: '#EAF9F6',
+        ink: '#3A3A3A', sub: '#888888', line: '#E8E8E8', graybg: '#F5F4F4',
+        outline: '#E6DDE1', err: '#D93544',
+      },
+      fontWeight: { 500:'500', 700:'700', 900:'900' },
+      maxWidth: { col: '720px' },
+    }
+  }
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  :root{ --pink:#EF7299; --pinkdeep:#E14C7E; }
+  *{ -webkit-font-smoothing:antialiased; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Noto Sans JP',sans-serif; color:#3A3A3A; background:#FAF8F9; font-size:14px; }
+  ::selection{ background:var(--pink); color:#fff; }
+  [x-cloak]{ display:none!important; }
+
+  .elev-1{ box-shadow:0 1px 2px rgba(60,30,45,.12), 0 1px 3px 1px rgba(60,30,45,.08); }
+  .elev-2{ box-shadow:0 1px 2px rgba(60,30,45,.12), 0 2px 6px 2px rgba(60,30,45,.10); }
+  .elev-3{ box-shadow:0 4px 8px 3px rgba(60,30,45,.12), 0 1px 3px rgba(60,30,45,.16); }
+
+  .ripple{ position:relative; overflow:hidden; }
+  .ripple .rp{ position:absolute; border-radius:50%; background:currentColor; opacity:.18; transform:scale(0); animation:rp .5s ease-out forwards; pointer-events:none; }
+  @keyframes rp{ to{ transform:scale(2.6); opacity:0; } }
+
+  .btn-filled{ background:var(--pinkdeep); color:#fff; transition:.2s; }
+  .btn-filled:hover{ background:#C73A6A; box-shadow:0 2px 6px rgba(199,58,106,.4); }
+  .btn-filled:disabled{ background:#E5D5DB; color:#fff; box-shadow:none; cursor:not-allowed; }
+  .btn-tonal{ background:#FDE7EE; color:#A03155; transition:.2s; }
+  .btn-tonal:hover{ background:#FBD9E5; }
+  .btn-outlined{ border:1px solid #E6DDE1; color:var(--pinkdeep); transition:.2s; background:#fff; }
+  .btn-outlined:hover{ background:#FDF0F5; }
+
+  /* ===== Material outlined text field ===== */
+  .tf{ position:relative; }
+  .tf input, .tf select, .tf textarea{
+    width:100%; background:#fff; border:1px solid #D8CDD2; border-radius:10px;
+    padding:13px 14px; font-size:14px; transition:border .2s, box-shadow .2s; outline:none;
+  }
+  .tf input:focus, .tf select:focus, .tf textarea:focus{ border-color:var(--pinkdeep); box-shadow:0 0 0 1px var(--pinkdeep); }
+  .tf.error input, .tf.error select, .tf.error textarea{ border-color:#D93544; box-shadow:0 0 0 1px #D93544; }
+  .tf-label{ font-size:12px; font-weight:700; color:#5B4A52; display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+  .req{ background:var(--pinkdeep); color:#fff; font-size:9px; font-weight:700; border-radius:4px; padding:1px 5px; }
+  .opt{ background:#EEE7EA; color:#8A7A81; font-size:9px; font-weight:700; border-radius:4px; padding:1px 5px; }
+  .tf-help{ font-size:10px; color:#9A8A91; margin-top:4px; }
+  .tf-err{ font-size:11px; color:#D93544; font-weight:500; margin-top:4px; display:flex; align-items:center; gap:4px; }
+
+  /* selection chips */
+  .schip{ border:1px solid #E6DDE1; background:#fff; color:#5B4A52; transition:.18s; cursor:pointer; }
+  .schip:hover{ background:#FDF0F5; }
+  .schip.on{ background:#FDE7EE; border-color:var(--pinkdeep); color:#A03155; font-weight:700; }
+
+  /* stepper */
+  .step-line{ height:2px; flex:1; background:#E8DDE2; }
+  .step-line.done{ background:var(--pinkdeep); }
+
+  @keyframes pop{ 0%{ transform:scale(.4); opacity:0 } 70%{ transform:scale(1.12) } 100%{ transform:scale(1); opacity:1 } }
+  .pop{ animation:pop .5s cubic-bezier(.2,.7,.3,1.2) both; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"ZENITH求人 トップ","item":"https://example.com/"},
+    {"@type":"ListItem","position":2,"name":"北新地の求人一覧","item":"https://example.com/jobs/kitashinchi"},
+    {"@type":"ListItem","position":3,"name":"Club LUMINA","item":"https://example.com/shops/club-lumina"},
+    {"@type":"ListItem","position":4,"name":"応募フォーム"}
+  ]
+}
+</script>
+</head>
+<body x-data="form()" :class="{ 'overflow-hidden': menu }">
+
+<!-- ============ HEADER（共通・簡略） ============ -->
+<header class="bg-white sticky top-0 z-50 transition-shadow" :class="scrolled ? 'elev-2' : 'border-b border-line'">
+  <div class="max-w-[1080px] mx-auto px-4 h-[58px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 ripple rounded-lg px-1" @click="rip($event)">
+      <img src="assets/logo/logo.svg" alt="ZENITH求人 - 大阪のナイトワーク求人" class="h-10 w-auto">
+      <span class="leading-tight">
+        <span class="block text-[10px] text-sub">大阪のナイトワーク求人</span>
+        <span class="block text-[13px] font-900 tracking-wide text-ink">ZENITH<span class="text-pinkdeep">求人</span></span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-[12px] font-500 text-ink" aria-label="グローバルナビゲーション">
+      <a href="jobs.html" class="text-pinkdeep font-700">求人を探す</a>
+      <a href="guide.html" class="hover:text-pinkdeep transition">はじめての方へ</a>
+      <a href="taiken.html" class="hover:text-pinkdeep transition">体験入店とは</a>
+      <a href="genres.html" class="hover:text-pinkdeep transition">業種解説</a>
+      <a href="news.html" class="hover:text-pinkdeep transition">お知らせ</a>
+      <a href="shops.html" class="hover:text-pinkdeep transition">店舗様へ</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-700 text-[#06C755] border border-[#06C755] rounded-full px-3.5 py-1.5 hover:bg-[#06C755] hover:text-white transition ripple" @click="rip($event)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.69 2 10.23c0 4.07 3.58 7.48 8.42 8.12.33.07.78.22.89.5.1.26.07.66.03.92l-.14.86c-.04.26-.2 1.02.89.56s5.9-3.48 8.05-5.95C21.6 13.6 22 11.97 22 10.23 22 5.69 17.52 2 12 2z"/></svg>
+        LINE相談
+      </a>
+      <button @click="menu=true" class="flex flex-col items-center justify-center w-12 h-10 text-pinkdeep ripple rounded-lg" aria-label="メニューを開く">
+        <svg width="20" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18"/></svg>
+        <span class="text-[9px] font-700 mt-0.5">MENU</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ DRAWER MENU ============ -->
+<div x-show="menu" x-transition.opacity x-cloak class="fixed inset-0 z-[60] bg-black/40" @click.self="menu=false">
+  <div class="absolute right-0 top-0 bottom-0 w-[300px] bg-white overflow-y-auto elev-3" x-show="menu" x-transition:enter="transition transform .3s" x-transition:enter-start="translate-x-full">
+    <div class="flex justify-between items-center px-5 py-4 border-b border-line">
+      <img src="assets/logo/logo.svg" alt="ZENITH" class="h-9">
+      <button @click="menu=false" class="text-sub p-2 ripple rounded-full" aria-label="メニューを閉じる"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    </div>
+    <nav class="text-[13px] font-500 py-2">
+      <a href="index.html" class="block px-5 py-3 hover:bg-pinkpale transition">トップページ</a>
+      <a href="jobs.html" class="block px-5 py-3 bg-pinkpale text-pinkdeep font-700">求人を探す</a>
+      <a href="keep.html" class="block px-5 py-3 hover:bg-pinkpale transition">キープした求人</a>
+      <a href="history.html" class="block px-5 py-3 hover:bg-pinkpale transition">閲覧履歴</a>
+      <a href="guide.html" class="block px-5 py-3 hover:bg-pinkpale transition">はじめての方へ（ご利用ガイド）</a>
+      <a href="taiken.html" class="block px-5 py-3 hover:bg-pinkpale transition">体験入店とは</a>
+      <a href="genres.html" class="block px-5 py-3 hover:bg-pinkpale transition">業種解説</a>
+      <a href="news.html" class="block px-5 py-3 hover:bg-pinkpale transition">お知らせ</a>
+      <a href="shops.html" class="block px-5 py-3 hover:bg-pinkpale transition">店舗様へ（掲載のご案内）</a>
+      <a href="men.html" class="block px-5 py-3 hover:bg-pinkpale transition"><span class="text-[#2D7DE0] font-700">♂ 黒服・男性スタッフ求人</span></a>
+      <a href="company.html" class="block px-5 py-3 hover:bg-pinkpale transition">運営者情報</a>
+      <a href="contact.html" class="block px-5 py-3 hover:bg-pinkpale transition">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+  <div class="max-w-col mx-auto px-4">
+
+    <!-- ============ パンくず ============ -->
+    <nav aria-label="パンくずリスト" class="pt-3">
+      <ol class="flex items-center gap-1.5 text-[11px] text-sub overflow-x-auto whitespace-nowrap">
+        <li><a href="index.html" class="hover:text-pinkdeep">トップ</a></li>
+        <li aria-hidden="true">›</li>
+        <li><a href="jobs.html" class="hover:text-pinkdeep">北新地の求人一覧</a></li>
+        <li aria-hidden="true">›</li>
+        <li><a href="shop.html" class="hover:text-pinkdeep">Club LUMINA</a></li>
+        <li aria-hidden="true">›</li>
+        <li class="text-ink font-500" aria-current="page">応募フォーム</li>
+      </ol>
+    </nav>
+
+    <!-- ============ 応募先サマリー ============ -->
+    <section aria-label="応募先" class="mt-3 bg-white rounded-xl elev-1 overflow-hidden flex items-center">
+      <img src="assets/img/shop/shop-01.jpg" alt="Club LUMINAの店内写真" class="w-[88px] h-[72px] object-cover flex-none">
+      <div class="px-3.5 py-2 min-w-0">
+        <p class="text-[10px] text-sub">応募先</p>
+        <h1 class="text-[14px] font-900 text-pinkdeep leading-tight truncate">Club LUMINA（クラブ ルミナ）</h1>
+        <p class="text-[10px] text-sub mt-0.5">会員制クラブ／北新地　<span class="text-pinkdeep font-700">体入時給 8,000円〜</span></p>
+      </div>
+    </section>
+
+    <!-- ============ ステッパー（Material） ============ -->
+    <nav aria-label="応募ステップ" class="mt-5 flex items-center gap-2 px-2">
+      <div class="flex flex-col items-center gap-1">
+        <span class="w-8 h-8 rounded-full grid place-items-center text-[12px] font-900 transition"
+              :class="step>=1 ? 'bg-pinkdeep text-white elev-1' : 'bg-white border border-outline text-sub'">
+          <template x-if="step>1"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 7l3.5 3.5L11 3"/></svg></template>
+          <template x-if="step<=1"><span>1</span></template>
+        </span>
+        <span class="text-[10px] font-700" :class="step>=1 ? 'text-pinkdeep' : 'text-sub'">入力</span>
+      </div>
+      <div class="step-line mb-4" :class="{done: step>=2}"></div>
+      <div class="flex flex-col items-center gap-1">
+        <span class="w-8 h-8 rounded-full grid place-items-center text-[12px] font-900 transition"
+              :class="step>=2 ? 'bg-pinkdeep text-white elev-1' : 'bg-white border border-outline text-sub'">
+          <template x-if="step>2"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 7l3.5 3.5L11 3"/></svg></template>
+          <template x-if="step<=2"><span>2</span></template>
+        </span>
+        <span class="text-[10px] font-700" :class="step>=2 ? 'text-pinkdeep' : 'text-sub'">確認</span>
+      </div>
+      <div class="step-line mb-4" :class="{done: step>=3}"></div>
+      <div class="flex flex-col items-center gap-1">
+        <span class="w-8 h-8 rounded-full grid place-items-center text-[12px] font-900 transition"
+              :class="step>=3 ? 'bg-pinkdeep text-white elev-1' : 'bg-white border border-outline text-sub'">3</span>
+        <span class="text-[10px] font-700" :class="step>=3 ? 'text-pinkdeep' : 'text-sub'">完了</span>
+      </div>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- STEP 1: 入力フォーム -->
+    <!-- ============================================================ -->
+    <form x-show="step===1" x-cloak class="mt-4 space-y-3" novalidate @submit.prevent="goConfirm()">
+
+      <div class="bg-white rounded-xl elev-1 p-5 space-y-5">
+        <h2 class="text-[14px] font-900 flex items-center gap-2"><span class="w-1 h-4 bg-pinkdeep rounded-full" aria-hidden="true"></span>あなたについて</h2>
+
+        <!-- お名前 -->
+        <div class="tf" :class="{error: t.name && errs.name}">
+          <label for="f-name" class="tf-label">お名前（ニックネーム可）<span class="req">必須</span></label>
+          <input id="f-name" type="text" x-model.trim="f.name" @blur="t.name=true" placeholder="例）山田 はな／はな" autocomplete="name">
+          <p class="tf-err" x-show="t.name && errs.name" x-text="errs.name" x-cloak></p>
+          <p class="tf-help" x-show="!(t.name && errs.name)">本名でなくてもOKです。面接時に確認させていただきます。</p>
+        </div>
+
+        <!-- 年齢 -->
+        <div class="tf" :class="{error: t.age && errs.age}">
+          <label for="f-age" class="tf-label">年齢<span class="req">必須</span></label>
+          <div class="relative w-32">
+            <select id="f-age" x-model="f.age" @change="t.age=true" class="appearance-none">
+              <option value="">選択</option>
+              <template x-for="a in ages" :key="a"><option :value="a" x-text="a+'歳'"></option></template>
+            </select>
+            <svg class="absolute right-3.5 top-1/2 -translate-y-1/2 text-pinkdeep pointer-events-none" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 3l4 4 4-4"/></svg>
+          </div>
+          <p class="tf-err" x-show="t.age && errs.age" x-text="errs.age" x-cloak></p>
+          <p class="tf-help" x-show="!(t.age && errs.age)">18歳以上（高校生不可）の方が対象です。</p>
+        </div>
+
+        <!-- 経験 -->
+        <div>
+          <p class="tf-label">ナイトワークのご経験<span class="opt">任意</span></p>
+          <div class="flex gap-2">
+            <button type="button" class="schip ripple rounded-lg px-4 py-2.5 text-[12px]" :class="{on: f.exp==='未経験'}" @click="rip($event); f.exp='未経験'">未経験</button>
+            <button type="button" class="schip ripple rounded-lg px-4 py-2.5 text-[12px]" :class="{on: f.exp==='経験あり'}" @click="rip($event); f.exp='経験あり'">経験あり</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl elev-1 p-5 space-y-5">
+        <h2 class="text-[14px] font-900 flex items-center gap-2"><span class="w-1 h-4 bg-pinkdeep rounded-full" aria-hidden="true"></span>ご連絡先</h2>
+
+        <!-- 電話番号 -->
+        <div class="tf" :class="{error: t.tel && errs.tel}">
+          <label for="f-tel" class="tf-label">電話番号<span class="req">必須</span></label>
+          <input id="f-tel" type="tel" x-model.trim="f.tel" @blur="t.tel=true" placeholder="例）090-1234-5678" autocomplete="tel" inputmode="tel">
+          <p class="tf-err" x-show="t.tel && errs.tel" x-text="errs.tel" x-cloak></p>
+        </div>
+
+        <!-- メール -->
+        <div class="tf" :class="{error: t.email && errs.email}">
+          <label for="f-email" class="tf-label">メールアドレス<span class="opt">任意</span></label>
+          <input id="f-email" type="email" x-model.trim="f.email" @blur="t.email=true" placeholder="例）hana@example.com" autocomplete="email" inputmode="email">
+          <p class="tf-err" x-show="t.email && errs.email" x-text="errs.email" x-cloak></p>
+        </div>
+
+        <!-- 希望連絡方法 -->
+        <div>
+          <p class="tf-label">ご希望の連絡方法<span class="opt">任意</span></p>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="c in ['電話','SMS','LINE','メール']" :key="c">
+              <button type="button" class="schip ripple rounded-lg px-4 py-2.5 text-[12px]" :class="{on: f.contact===c}" @click="rip($event); f.contact=c" x-text="c"></button>
+            </template>
+          </div>
+          <p class="tf-help mt-1.5">「LINE」を選んだ場合、応募後にお送りするSMSからLINEの友だち追加をお願いします。</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl elev-1 p-5 space-y-5">
+        <h2 class="text-[14px] font-900 flex items-center gap-2"><span class="w-1 h-4 bg-pinkdeep rounded-full" aria-hidden="true"></span>ご希望（任意）</h2>
+
+        <!-- 体入希望日 -->
+        <div>
+          <p class="tf-label">体験入店のご希望日<span class="opt">任意</span></p>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="d in ['今日','明日','明後日','今週中','相談して決めたい']" :key="d">
+              <button type="button" class="schip ripple rounded-lg px-4 py-2.5 text-[12px]" :class="{on: f.day===d}" @click="rip($event); f.day=d" x-text="d"></button>
+            </template>
+          </div>
+        </div>
+
+        <!-- メッセージ -->
+        <div class="tf">
+          <label for="f-msg" class="tf-label">ご質問・メッセージ<span class="opt">任意</span></label>
+          <textarea id="f-msg" rows="3" x-model.trim="f.msg" placeholder="例）週1日からの勤務を考えています。送りのエリアについて教えてください。"></textarea>
+        </div>
+      </div>
+
+      <!-- 同意 + reCAPTCHA + 送信 -->
+      <div class="bg-white rounded-xl elev-1 p-5">
+        <label class="flex items-start gap-3 cursor-pointer" :class="{'text-err': t.agree && errs.agree}">
+          <input type="checkbox" x-model="f.agree" @change="t.agree=true" class="mt-0.5 w-4.5 h-4.5 w-[18px] h-[18px] accent-[#E14C7E]">
+          <span class="text-[12px] leading-relaxed">
+            <a href="privacy.html" class="text-pinkdeep underline" target="_blank">プライバシーポリシー</a>に同意します。
+            <span class="block text-[10px] text-sub mt-0.5">ご入力いただいた情報は応募先店舗への連絡とご本人への連絡のみに使用します。</span>
+          </span>
+        </label>
+        <p class="tf-err mt-1" x-show="t.agree && errs.agree" x-text="errs.agree" x-cloak></p>
+
+        <!-- reCAPTCHA プレースホルダー（実装時: Google reCAPTCHA v3） -->
+        <div class="mt-4 border border-line rounded-lg bg-graybg/60 px-4 py-3 flex items-center gap-3 text-[11px] text-sub">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#9AA0A6"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          reCAPTCHA によりスパムから保護されています（実装時に設置）
+        </div>
+
+        <button type="submit" class="btn-filled ripple w-full mt-4 rounded-full py-4 text-[14px] font-700 flex items-center justify-center gap-2" @click="rip($event)">
+          入力内容を確認する
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h9M8 3l4.5 4L8 11"/></svg>
+        </button>
+        <p class="text-center text-[10px] text-sub mt-3">送信ボタンを押しても、すぐにお店に行く必要はありません。<br>まずはご希望をお伺いするご連絡を差し上げます。</p>
+      </div>
+    </form>
+
+    <!-- ============================================================ -->
+    <!-- STEP 2: 確認 -->
+    <!-- ============================================================ -->
+    <section x-show="step===2" x-cloak class="mt-4 space-y-3" aria-label="入力内容の確認">
+      <div class="bg-white rounded-xl elev-1 p-5">
+        <h2 class="text-[14px] font-900 flex items-center gap-2"><span class="w-1 h-4 bg-pinkdeep rounded-full" aria-hidden="true"></span>入力内容のご確認</h2>
+        <dl class="mt-3 divide-y divide-line/70 text-[13px]">
+          <div class="flex py-3"><dt class="w-28 flex-none font-700 text-sub text-[12px]">お名前</dt><dd x-text="f.name"></dd></div>
+          <div class="flex py-3"><dt class="w-28 flex-none font-700 text-sub text-[12px]">年齢</dt><dd x-text="f.age+'歳'"></dd></div>
+          <div class="flex py-3"><dt class="w-28 flex-none font-700 text-sub text-[12px]">ご経験</dt><dd x-text="f.exp || '未選択'"></dd></div>
+          <div class="flex py-3"><dt class="w-28 flex-none font-700 text-sub text-[12px]">電話番号</dt><dd x-text="f.tel"></dd></div>
+          <div class="flex py-3"><dt class="w-28 flex-none font-700 text-sub text-[12px]">メール</dt><dd x-text="f.email || '未入力'"></dd></div>
+          <div class="flex py-3"><dt class="w-28 flex-none font-700 text-sub text-[12px]">連絡方法</dt><dd x-text="f.contact || '指定なし'"></dd></div>
+          <div class="flex py-3"><dt class="w-28 flex-none font-700 text-sub text-[12px]">体入希望日</dt><dd x-text="f.day || '指定なし'"></dd></div>
+          <div class="flex py-3"><dt class="w-28 flex-none font-700 text-sub text-[12px]">メッセージ</dt><dd class="whitespace-pre-wrap" x-text="f.msg || 'なし'"></dd></div>
+        </dl>
+      </div>
+      <div class="flex gap-2.5">
+        <button class="btn-outlined ripple flex-none rounded-full px-6 py-3.5 text-[13px] font-700" @click="rip($event); step=1; scrollTop()">修正する</button>
+        <button class="btn-filled ripple flex-1 rounded-full py-3.5 text-[13px] font-700 flex items-center justify-center gap-2" @click="rip($event); submit()">
+          この内容で応募する
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h9M8 3l4.5 4L8 11"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- STEP 3: 完了 -->
+    <!-- ============================================================ -->
+    <section x-show="step===3" x-cloak class="mt-6" aria-label="応募完了">
+      <div class="bg-white rounded-xl elev-2 p-7 text-center">
+        <span class="pop inline-grid place-items-center w-16 h-16 rounded-full bg-mintpale">
+          <svg width="30" height="30" fill="none" stroke="#3EC9B0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l6.5 6.5L24 9"/></svg>
+        </span>
+        <h2 class="text-[18px] font-900 mt-4">ご応募ありがとうございました！</h2>
+        <p class="text-[12px] text-sub leading-relaxed mt-3">
+          Club LUMINA へのご応募を受け付けました。<br>
+          <strong class="text-ink">1営業日以内</strong>に、ご希望の連絡方法（<span x-text="f.contact || '電話'"></span>）でご連絡いたします。
+        </p>
+        <div class="bg-pinkpale rounded-lg px-4 py-3 mt-4 text-[11px] text-[#A03155] leading-relaxed">
+          <p class="font-700">📱 自動返信メールをお送りしました</p>
+          <p class="mt-1">メールが届かない場合は、迷惑メールフォルダをご確認いただくか、お電話にてお問い合わせください。</p>
+        </div>
+        <div class="mt-5 grid gap-2.5">
+          <a href="jobs.html" class="btn-tonal ripple rounded-full py-3.5 text-[13px] font-700" @click="rip($event)">他の求人も見てみる</a>
+          <a href="index.html" class="btn-outlined ripple rounded-full py-3.5 text-[13px] font-700" @click="rip($event)">トップページへ戻る</a>
+        </div>
+      </div>
+      <!-- 体入の流れ再掲（完了後の不安解消） -->
+      <div class="bg-white rounded-xl elev-1 p-5 mt-3">
+        <h3 class="text-[13px] font-900">このあとの流れ</h3>
+        <ol class="mt-3 space-y-2.5 text-[12px]">
+          <li class="flex gap-2.5"><span class="w-5 h-5 rounded-full bg-pinkdeep text-white text-[10px] font-900 grid place-items-center flex-none">1</span>担当者からご連絡（ご希望の確認）</li>
+          <li class="flex gap-2.5"><span class="w-5 h-5 rounded-full bg-pinkdeep text-white text-[10px] font-900 grid place-items-center flex-none">2</span>体験入店の日程を調整</li>
+          <li class="flex gap-2.5"><span class="w-5 h-5 rounded-full bg-pinkdeep text-white text-[10px] font-900 grid place-items-center flex-none">3</span>体入当日（お給料は全額日払い）</li>
+          <li class="flex gap-2.5"><span class="w-5 h-5 rounded-full bg-pinkdeep text-white text-[10px] font-900 grid place-items-center flex-none">4</span>気に入ったら本入店へ♪</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 安心ポイント（入力中のみ表示） ============ -->
+    <section x-show="step===1" class="mt-5 bg-mintpale border border-mint/40 rounded-xl p-4" aria-label="安心ポイント">
+      <h2 class="text-[12px] font-900 text-[#2BA38F] flex items-center gap-1.5">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#3EC9B0"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        ご応募にあたって
+      </h2>
+      <ul class="mt-2 space-y-1.5 text-[11px] text-[#3A6B61] leading-relaxed">
+        <li>・応募＝入店確定ではありません。話を聞くだけ・体入だけでもOKです。</li>
+        <li>・ご家族や知人に連絡することは一切ありません。</li>
+        <li>・しつこい勧誘や深夜の連絡は行いません。</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<!-- ============ FOOTER（簡略・フォーム離脱を防ぐためリンク最小限） ============ -->
+<footer class="border-t border-line mt-10 pb-8 bg-white">
+  <div class="max-w-col mx-auto px-4 pt-6 text-center">
+    <img src="assets/logo/logo.svg" alt="ZENITH" class="h-10 mx-auto">
+    <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-5 text-[11px] text-sub" aria-label="フッターナビゲーション">
+      <a href="guide.html" class="hover:text-pinkdeep">はじめての方へ</a>
+      <a href="taiken.html" class="hover:text-pinkdeep">体験入店とは</a>
+      <a href="genres.html" class="hover:text-pinkdeep">業種解説</a>
+      <a href="news.html" class="hover:text-pinkdeep">お知らせ</a>
+      <a href="shops.html" class="hover:text-pinkdeep">店舗様へ</a>
+      <a href="men.html" class="hover:text-pinkdeep">男性スタッフ求人</a>
+      <a href="company.html" class="hover:text-pinkdeep">運営者情報</a>
+      <a href="contact.html" class="hover:text-pinkdeep">お問い合わせ</a>
+      <a href="privacy.html" class="hover:text-pinkdeep">プライバシーポリシー</a>
+      <a href="terms.html" class="hover:text-pinkdeep">利用規約</a>
+    </nav>
+    <p class="text-[10px] text-sub/80 mt-4">© 2026 ZENITH Inc. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+function form(){
+  return {
+    scrolled:false, menu:false, step:1,
+    ages: Array.from({length:42},(_,i)=>18+i),
+    f:{ name:'', age:'', exp:'', tel:'', email:'', contact:'', day:'', msg:'', agree:false },
+    t:{ name:false, age:false, tel:false, email:false, agree:false },
+    get errs(){
+      const e={};
+      if(!this.f.name) e.name='お名前を入力してください';
+      else if(this.f.name.length>30) e.name='30文字以内で入力してください';
+      if(!this.f.age) e.age='年齢を選択してください';
+      if(!this.f.tel) e.tel='電話番号を入力してください';
+      else if(!/^0\d{1,4}-?\d{1,4}-?\d{3,4}$/.test(this.f.tel.replace(/[ー−\s]/g,'-'))) e.tel='電話番号の形式が正しくありません（例：090-1234-5678）';
+      if(this.f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.f.email)) e.email='メールアドレスの形式が正しくありません';
+      if(!this.f.agree) e.agree='プライバシーポリシーへの同意が必要です';
+      return e;
+    },
+    goConfirm(){
+      Object.keys(this.t).forEach(k=>this.t[k]=true);
+      if(Object.keys(this.errs).length){
+        const el=document.querySelector('.tf.error, .text-err');
+        if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+        return;
+      }
+      this.step=2; this.scrollTop();
+    },
+    submit(){
+      // 実装時: Laravel POST → バリデーション → 店舗通知メール + 自動返信メール送信
+      this.step=3; this.scrollTop();
+    },
+    scrollTop(){ window.scrollTo({top:0, behavior:'smooth'}); },
+    rip(e){
+      const t = e.currentTarget; if(!t) return;
+      const r = t.getBoundingClientRect();
+      const d = Math.max(r.width, r.height);
+      const s = document.createElement('span');
+      s.className='rp';
+      s.style.width=s.style.height=d+'px';
+      s.style.left=(e.clientX-r.left-d/2)+'px';
+      s.style.top=(e.clientY-r.top-d/2)+'px';
+      t.appendChild(s);
+      setTimeout(()=>s.remove(), 550);
+    },
+    init(){
+      window.addEventListener('scroll',()=>{ this.scrolled = window.scrollY > 10 });
+    }
+  }
+}
+</script>
+</body>
+</html>
+</content>

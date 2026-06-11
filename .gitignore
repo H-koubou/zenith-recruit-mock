@@ -1,0 +1,5 @@
+_preview/
+.playwright-mcp/
+.DS_Store
+index-luxe.html
+index-pop.html

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>ログイン｜ZENITH求人 管理画面</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        pink: '#EF7299', pinkdeep: '#E14C7E', pinkdark: '#C73A6A',
+        pinkpale: '#FDF0F5', pinkline: '#F6CBDB',
+        mint: '#3EC9B0', mintpale: '#EAF9F6',
+        ink: '#3A3A3A', sub: '#888888', line: '#E8E8E8', graybg: '#F4F2F3',
+        outline: '#E6DDE1', err: '#D93544',
+      },
+      fontWeight: { 500:'500', 700:'700', 900:'900' },
+    }
+  }
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  :root{ --pinkdeep:#E14C7E; }
+  *{ -webkit-font-smoothing:antialiased; }
+  body{ font-family:'Noto Sans JP',sans-serif; color:#3A3A3A; background:#F4F2F3; font-size:13px; }
+  [x-cloak]{ display:none!important; }
+  .elev-2{ box-shadow:0 1px 2px rgba(60,30,45,.12), 0 2px 6px 2px rgba(60,30,45,.10); }
+  .af input{
+    width:100%; background:#fff; border:1px solid #DCD2D6; border-radius:10px;
+    padding:12px 14px; font-size:14px; transition:.2s; outline:none;
+  }
+  .af input:focus{ border-color:var(--pinkdeep); box-shadow:0 0 0 1px var(--pinkdeep); }
+  .af.error input{ border-color:#D93544; box-shadow:0 0 0 1px #D93544; }
+  .af-label{ font-size:11.5px; font-weight:700; color:#6B5B63; margin-bottom:6px; display:block; }
+  .btn-p{ background:var(--pinkdeep); color:#fff; transition:.15s; }
+  .btn-p:hover{ background:#C73A6A; box-shadow:0 2px 8px rgba(199,58,106,.4); }
+  @keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .shake{ animation:shake .3s ease 2; }
+</style>
+</head>
+<body x-data="login()">
+
+<main class="min-h-screen grid place-items-center px-4 py-10">
+  <div class="w-full max-w-[400px]">
+
+    <!-- ロゴ -->
+    <div class="text-center mb-6">
+      <img src="assets/logo/logo.svg" alt="ZENITH" class="h-16 mx-auto">
+      <p class="text-[15px] font-900 mt-2">ZENITH<span class="text-pinkdeep">求人</span><span class="text-sub font-500 text-[12px] ml-1.5">管理画面</span></p>
+    </div>
+
+    <!-- ログインカード -->
+    <div class="bg-white rounded-2xl elev-2 p-6 sm:p-7" :class="{shake: failed}">
+      <h1 class="text-[16px] font-900 text-center">ログイン</h1>
+
+      <!-- エラー（認証失敗時） -->
+      <div x-show="failed" x-cloak class="mt-4 bg-[#FDECEE] border border-err/30 text-err rounded-lg px-4 py-3 text-[11.5px] font-700 flex items-start gap-2">
+        <svg class="flex-none mt-0.5" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"/></svg>
+        メールアドレスまたはパスワードが正しくありません。<br>5回連続で失敗すると、アカウントが一時ロックされます。
+      </div>
+
+      <form class="mt-5 space-y-4" novalidate @submit.prevent="submit()">
+        <div class="af" :class="{error: t && !f.email}">
+          <label for="l-email" class="af-label">メールアドレス</label>
+          <input id="l-email" type="email" x-model.trim="f.email" autocomplete="username" placeholder="you@zenith2026.com" inputmode="email">
+        </div>
+        <div class="af" :class="{error: t && !f.pw}">
+          <label for="l-pw" class="af-label">パスワード</label>
+          <div class="relative">
+            <input id="l-pw" :type="show ? 'text' : 'password'" x-model="f.pw" autocomplete="current-password" placeholder="••••••••" class="!pr-11">
+            <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-sub hover:text-pinkdeep transition" @click="show=!show" :aria-label="show ? 'パスワードを隠す' : 'パスワードを表示'">
+              <svg x-show="!show" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+              <svg x-show="show" x-cloak width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7a5 5 0 0 1 5 5c0 .65-.13 1.26-.36 1.83l2.92 2.92A11.8 11.8 0 0 0 23 12c-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.8 11.8 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55A3 3 0 0 0 12 15c.22 0 .44-.03.65-.08l1.55 1.55A5 5 0 0 1 7.53 9.8z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2.5 cursor-pointer">
+          <input type="checkbox" x-model="f.remember" class="w-4 h-4 accent-[#E14C7E]">
+          <span class="text-[12px] font-500">ログイン状態を保持する（30日間）</span>
+        </label>
+
+        <button type="submit" class="btn-p w-full rounded-full py-3.5 text-[14px] font-700">ログイン</button>
+
+        <p class="text-center"><a href="#" class="text-[11.5px] text-pinkdeep hover:underline">パスワードをお忘れの方</a></p>
+      </form>
+    </div>
+
+    <!-- セキュリティ注記 -->
+    <div class="mt-4 text-[10px] text-sub leading-relaxed text-center space-y-1">
+      <p class="flex items-center justify-center gap-1.5">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="#3EC9B0"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        SSL暗号化通信／ログイン試行制限／操作ログ記録
+      </p>
+      <p>この画面のURLは関係者外秘です。心当たりのない方は<a href="index.html" class="text-pinkdeep hover:underline">サイトトップ</a>へ。</p>
+    </div>
+
+    <p class="text-center text-[10px] text-sub/70 mt-6">© 2026 ZENITH Inc.</p>
+  </div>
+</main>
+
+<script>
+function login(){
+  return {
+    f:{ email:'', pw:'', remember:false }, t:false, show:false, failed:false,
+    submit(){
+      this.t = true;
+      if(!this.f.email || !this.f.pw){ return; }
+      // モック動作: 入力があればログイン成功として管理画面へ
+      // （実装時: Filament標準認証 + 試行回数制限(throttle) + 任意で2FA）
+      // デモ用にエラー表示を見たい場合: メールに "fail" を含めて送信
+      if(this.f.email.includes('fail')){
+        this.failed = true;
+        setTimeout(()=>{ this.failed && (this.failed = true) }, 0);
+        return;
+      }
+      location.href = 'admin.html';
+    },
+  }
+}
+</script>
+</body>
+</html>
+</content>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>利用規約｜ZENITH求人</title>
+<meta name="description" content="ZENITH求人（運営：株式会社ZENITH）の利用規約。本サイトのご利用条件・禁止事項・免責事項についてご案内します。">
+<link rel="canonical" href="https://example.com/terms">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        pink: '#EF7299', pinkdeep: '#E14C7E',
+        pinkpale: '#FDF0F5', pinkline: '#F6CBDB',
+        ink: '#3A3A3A', sub: '#888888', line: '#E8E8E8', graybg: '#F5F4F4',
+      },
+      fontWeight: { 500:'500', 700:'700', 900:'900' },
+      maxWidth: { col: '720px' },
+    }
+  }
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  :root{ --pinkdeep:#E14C7E; }
+  *{ -webkit-font-smoothing:antialiased; }
+  body{ font-family:'Noto Sans JP',sans-serif; color:#3A3A3A; background:#FAF8F9; font-size:14px; }
+  .elev-1{ box-shadow:0 1px 2px rgba(60,30,45,.12), 0 1px 3px 1px rgba(60,30,45,.08); }
+  .elev-3{ box-shadow:0 4px 8px 3px rgba(60,30,45,.12), 0 1px 3px rgba(60,30,45,.16); }
+  [x-cloak]{ display:none!important; }
+  .legal h2{ font-size:14px; font-weight:900; margin-top:1.8em; padding-left:.7em; border-left:4px solid var(--pinkdeep); }
+  .legal p, .legal li{ font-size:12px; line-height:1.9; color:#555; }
+  .legal p{ margin-top:.6em; }
+  .legal ol{ list-style:decimal; padding-left:1.4em; margin-top:.5em; }
+  .legal ul{ list-style:disc; padding-left:1.4em; margin-top:.5em; }
+</style>
+</head>
+<body x-data="{menu:false}">
+
+<header class="bg-white sticky top-0 z-50 border-b border-line">
+  <div class="max-w-[1080px] mx-auto px-4 h-[58px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <img src="assets/logo/logo.svg" alt="ZENITH求人 - 大阪のナイトワーク求人" class="h-10 w-auto">
+      <span class="leading-tight">
+        <span class="block text-[10px] text-sub">大阪のナイトワーク求人</span>
+        <span class="block text-[13px] font-900 tracking-wide text-ink">ZENITH<span class="text-pinkdeep">求人</span></span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-[12px] font-500 text-ink" aria-label="グローバルナビゲーション">
+      <a href="jobs.html" class="hover:text-pinkdeep transition">求人を探す</a>
+      <a href="guide.html" class="hover:text-pinkdeep transition">はじめての方へ</a>
+      <a href="taiken.html" class="hover:text-pinkdeep transition">体験入店とは</a>
+      <a href="genres.html" class="hover:text-pinkdeep transition">業種解説</a>
+      <a href="news.html" class="hover:text-pinkdeep transition">お知らせ</a>
+      <a href="shops.html" class="hover:text-pinkdeep transition">店舗様へ</a>
+    </nav>
+    <button @click="menu=true" class="flex flex-col items-center justify-center w-12 h-10 text-pinkdeep" aria-label="メニューを開く">
+      <svg width="20" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18"/></svg>
+      <span class="text-[9px] font-700 mt-0.5">MENU</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ DRAWER ============ -->
+<div x-show="menu" x-transition.opacity x-cloak class="fixed inset-0 z-[60] bg-black/40" @click.self="menu=false">
+  <div class="absolute right-0 top-0 bottom-0 w-[300px] bg-white overflow-y-auto elev-3" x-show="menu">
+    <div class="flex justify-between items-center px-5 py-4 border-b border-line">
+      <img src="assets/logo/logo.svg" alt="ZENITH" class="h-9">
+      <button @click="menu=false" class="text-sub p-2" aria-label="メニューを閉じる"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    </div>
+    <nav class="text-[13px] font-500 py-2">
+      <a href="index.html" class="block px-5 py-3 hover:bg-pinkpale transition">トップページ</a>
+      <a href="jobs.html" class="block px-5 py-3 hover:bg-pinkpale transition">求人を探す</a>
+      <a href="keep.html" class="block px-5 py-3 hover:bg-pinkpale transition">キープした求人</a>
+      <a href="history.html" class="block px-5 py-3 hover:bg-pinkpale transition">閲覧履歴</a>
+      <a href="guide.html" class="block px-5 py-3 hover:bg-pinkpale transition">はじめての方へ（ご利用ガイド）</a>
+      <a href="taiken.html" class="block px-5 py-3 hover:bg-pinkpale transition">体験入店とは</a>
+      <a href="genres.html" class="block px-5 py-3 hover:bg-pinkpale transition">業種解説</a>
+      <a href="news.html" class="block px-5 py-3 hover:bg-pinkpale transition">お知らせ</a>
+      <a href="shops.html" class="block px-5 py-3 hover:bg-pinkpale transition">店舗様へ（掲載のご案内）</a>
+      <a href="men.html" class="block px-5 py-3 hover:bg-pinkpale transition"><span class="text-[#2D7DE0] font-700">♂ 黒服・男性スタッフ求人</span></a>
+      <a href="company.html" class="block px-5 py-3 hover:bg-pinkpale transition">運営者情報</a>
+      <a href="contact.html" class="block px-5 py-3 hover:bg-pinkpale transition">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+
+
+<main>
+  <div class="max-w-col mx-auto px-4">
+    <nav aria-label="パンくずリスト" class="pt-3">
+      <ol class="flex items-center gap-1.5 text-[11px] text-sub">
+        <li><a href="index.html" class="hover:text-pinkdeep">トップ</a></li>
+        <li aria-hidden="true">›</li>
+        <li class="text-ink font-500" aria-current="page">利用規約</li>
+      </ol>
+    </nav>
+
+    <article class="legal mt-4 bg-white rounded-xl elev-1 p-5 sm:p-7 mb-10">
+      <h1 class="text-[20px] font-900">利用規約</h1>
+      <p>本利用規約（以下「本規約」）は、株式会社ZENITH（以下「当社」）が運営するナイトワーク求人サイト「ZENITH求人」（以下「本サイト」）の利用条件を定めるものです。利用者の皆さま（以下「ユーザー」）には、本規約に同意のうえ本サイトをご利用いただきます。</p>
+
+      <h2>第1条（適用）</h2>
+      <p>本規約は、ユーザーと当社との間の本サイトの利用に関わる一切の関係に適用されるものとします。</p>
+
+      <h2>第2条（利用条件）</h2>
+      <ol>
+        <li>本サイトに掲載される求人への応募は、18歳以上（高等学校在学中の方を除く）の方に限ります。</li>
+        <li>応募にあたっては、正確な情報をご提供ください。虚偽の情報による応募が判明した場合、以降のサービス提供をお断りすることがあります。</li>
+      </ol>
+
+      <h2>第3条（サービスの内容）</h2>
+      <ol>
+        <li>本サイトは、求人情報の掲載および応募の取次ぎを行うものであり、雇用契約は応募者と掲載店舗との間で直接成立します。</li>
+        <li>当社は、掲載店舗に対して所定の審査を行っていますが、雇用条件・労働環境等を保証するものではありません。</li>
+      </ol>
+
+      <h2>第4条（禁止事項）</h2>
+      <p>ユーザーは、本サイトの利用にあたり、以下の行為をしてはなりません。</p>
+      <ol>
+        <li>法令または公序良俗に違反する行為</li>
+        <li>虚偽の情報を登録・送信する行為</li>
+        <li>なりすまし、第三者の個人情報を無断で使用する行為</li>
+        <li>本サイトの運営を妨害する行為（不正アクセス、過度なアクセス等）</li>
+        <li>掲載情報の無断転載・複製・スクレイピング行為</li>
+        <li>その他、当社が不適切と判断する行為</li>
+      </ol>
+
+      <h2>第5条（知的財産権）</h2>
+      <p>本サイトに掲載される文章・画像・ロゴ・デザイン等の著作権その他の知的財産権は、当社または正当な権利者に帰属します。無断での転載・複製を禁じます。</p>
+
+      <h2>第6条（免責事項）</h2>
+      <ol>
+        <li>当社は、本サイトの掲載情報の正確性・完全性・最新性について、可能な限りの確認を行いますが、これを保証するものではありません。</li>
+        <li>応募者と掲載店舗との間で生じたトラブルについて、当社は誠意をもって相談に応じますが、法的責任を負うものではありません。</li>
+        <li>システムメンテナンス・障害等により本サイトの提供を一時的に停止する場合があります。これによりユーザーに生じた損害について、当社は責任を負いません。</li>
+      </ol>
+
+      <h2>第7条（個人情報の取り扱い）</h2>
+      <p>当社は、本サイトの利用によって取得する個人情報を、当社「<a href="privacy.html" class="text-pinkdeep underline">プライバシーポリシー</a>」に従い適切に取り扱います。</p>
+
+      <h2>第8条（規約の変更）</h2>
+      <p>当社は、必要と判断した場合には、ユーザーに通知することなく本規約を変更できるものとします。変更後の規約は、本ページに掲載した時点から効力を生じます。</p>
+
+      <h2>第9条（準拠法・裁判管轄）</h2>
+      <p>本規約の解釈にあたっては日本法を準拠法とし、本サイトに関して紛争が生じた場合には、大阪地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
+
+      <p class="text-right mt-6">制定日：2026年6月1日<br>株式会社ZENITH</p>
+    </article>
+  </div>
+</main>
+
+<footer class="bg-white border-t border-line pb-8">
+  <div class="max-w-col mx-auto px-4 pt-8">
+    <div class="text-center">
+      <img src="assets/logo/logo.svg" alt="ZENITH" class="h-12 mx-auto">
+      <p class="text-[10px] text-sub mt-2">大阪・北新地のナイトワーク求人「ZENITH求人」</p>
+    </div>
+    <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-5 text-[11px] text-sub" aria-label="フッターナビゲーション">
+      <a href="guide.html" class="hover:text-pinkdeep">はじめての方へ</a>
+      <a href="taiken.html" class="hover:text-pinkdeep">体験入店とは</a>
+      <a href="genres.html" class="hover:text-pinkdeep">業種解説</a>
+      <a href="news.html" class="hover:text-pinkdeep">お知らせ</a>
+      <a href="shops.html" class="hover:text-pinkdeep">店舗様へ</a>
+      <a href="men.html" class="hover:text-pinkdeep">男性スタッフ求人</a>
+      <a href="company.html" class="hover:text-pinkdeep">運営者情報</a>
+      <a href="contact.html" class="hover:text-pinkdeep">お問い合わせ</a>
+      <a href="privacy.html" class="hover:text-pinkdeep">プライバシーポリシー</a>
+      <a href="terms.html" class="hover:text-pinkdeep">利用規約</a>
+    </nav>
+    <p class="text-center text-[10px] text-sub/80 mt-6">© 2026 ZENITH Inc. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
+</content>

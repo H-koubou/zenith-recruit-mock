@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>管理画面｜ZENITH求人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        pink: '#EF7299', pinkdeep: '#E14C7E', pinkdark: '#C73A6A',
+        pinkpale: '#FDF0F5', pinkline: '#F6CBDB',
+        mint: '#3EC9B0', mintpale: '#EAF9F6',
+        amber: '#F5A93B', amberpale: '#FEF4E2',
+        ink: '#3A3A3A', sub: '#888888', line: '#E8E8E8', graybg: '#F4F2F3',
+        outline: '#E6DDE1', err: '#D93544',
+      },
+      fontWeight: { 500:'500', 700:'700', 900:'900' },
+    }
+  }
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  :root{ --pinkdeep:#E14C7E; }
+  *{ -webkit-font-smoothing:antialiased; }
+  body{ font-family:'Noto Sans JP',sans-serif; color:#3A3A3A; background:#F4F2F3; font-size:13px; }
+  [x-cloak]{ display:none!important; }
+  .elev-1{ box-shadow:0 1px 2px rgba(60,30,45,.10), 0 1px 3px 1px rgba(60,30,45,.06); }
+  .elev-2{ box-shadow:0 1px 2px rgba(60,30,45,.12), 0 2px 6px 2px rgba(60,30,45,.10); }
+
+  .sidelink{ display:flex; align-items:center; gap:10px; padding:9px 14px; border-radius:10px; font-size:12.5px; font-weight:500; color:#6B5B63; transition:.15s; cursor:pointer; }
+  .sidelink:hover{ background:#FDF0F5; color:var(--pinkdeep); }
+  .sidelink.on{ background:#FDE7EE; color:#A03155; font-weight:700; }
+
+  .af input, .af select, .af textarea{
+    width:100%; background:#fff; border:1px solid #DCD2D6; border-radius:8px;
+    padding:9px 12px; font-size:13px; transition:.2s; outline:none;
+  }
+  .af input:focus, .af select:focus, .af textarea:focus{ border-color:var(--pinkdeep); box-shadow:0 0 0 1px var(--pinkdeep); }
+  .af-label{ font-size:11px; font-weight:700; color:#6B5B63; display:flex; align-items:center; gap:5px; margin-bottom:5px; }
+  .req{ background:var(--pinkdeep); color:#fff; font-size:8px; font-weight:700; border-radius:3px; padding:1px 4px; }
+
+  .btn-p{ background:var(--pinkdeep); color:#fff; transition:.15s; }
+  .btn-p:hover{ background:#C73A6A; }
+  .btn-o{ border:1px solid #DCD2D6; background:#fff; color:#6B5B63; transition:.15s; }
+  .btn-o:hover{ border-color:var(--pinkdeep); color:var(--pinkdeep); }
+
+  .tbl th{ font-size:10.5px; font-weight:700; color:#9A8A91; text-align:left; padding:10px 12px; border-bottom:1px solid #EDE6E9; white-space:nowrap; }
+  .tbl td{ font-size:12px; padding:10px 12px; border-bottom:1px solid #F3EDEF; vertical-align:middle; }
+  .tbl tbody tr:hover{ background:#FDF8FA; }
+
+  .badge{ font-size:9.5px; font-weight:700; border-radius:5px; padding:2px 7px; white-space:nowrap; }
+  .b-pub{ background:#EAF9F6; color:#1E9B82; }
+  .b-draft{ background:#F0EDEF; color:#8A7A81; }
+  .b-new{ background:#FDE7EE; color:#C73A6A; }
+  .b-prog{ background:#FEF4E2; color:#C77F12; }
+  .b-done{ background:#EAF9F6; color:#1E9B82; }
+  .b-ng{ background:#F0EDEF; color:#8A7A81; }
+
+  .chip-t{ border:1px solid #DCD2D6; background:#fff; color:#6B5B63; font-size:11px; padding:5px 11px; border-radius:8px; cursor:pointer; transition:.15s; }
+  .chip-t.on{ background:#FDE7EE; border-color:var(--pinkdeep); color:#A03155; font-weight:700; }
+
+  .toggle{ width:36px; height:20px; border-radius:99px; background:#D8CDD2; position:relative; cursor:pointer; transition:.2s; flex:none; }
+  .toggle::after{ content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:99px; background:#fff; transition:.2s; }
+  .toggle.on{ background:var(--pinkdeep); }
+  .toggle.on::after{ left:18px; }
+</style>
+</head>
+<body x-data="admin()" x-cloak>
+
+<div class="flex min-h-screen">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="w-[230px] flex-none bg-white border-r border-line min-h-screen sticky top-0 max-h-screen overflow-y-auto hidden lg:block">
+    <div class="px-5 py-4 border-b border-line flex items-center gap-2.5">
+      <img src="assets/logo/logo.svg" alt="ZENITH" class="h-9">
+      <div class="leading-tight">
+        <p class="text-[12px] font-900">ZENITH<span class="text-pinkdeep">求人</span></p>
+        <p class="text-[9px] text-sub">管理画面</p>
+      </div>
+    </div>
+    <nav class="p-3 space-y-0.5">
+      <p class="text-[9px] font-700 text-sub/70 px-3 pt-2 pb-1 tracking-widest">メイン</p>
+      <a class="sidelink" :class="{on: view==='dash'}" @click="view='dash'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>ダッシュボード
+      </a>
+      <p class="text-[9px] font-700 text-sub/70 px-3 pt-3 pb-1 tracking-widest">掲載管理</p>
+      <a class="sidelink" :class="{on: view==='shops' || view==='shopEdit'}" @click="view='shops'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4 21V9l8-6 8 6v12h-6v-7h-4v7H4z"/></svg>店舗・女性求人
+        <span class="ml-auto w-2 h-2 rounded-full bg-pinkdeep" title="女性版サイトに掲載"></span>
+      </a>
+      <a class="sidelink" :class="{on: view==='menJobs' || view==='menJobEdit'}" @click="view='menJobs'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>男性スタッフ求人
+        <span class="ml-auto w-2 h-2 rounded-full bg-[#2D7DE0]" title="男性版サイトに掲載"></span>
+      </a>
+      <a class="sidelink" :class="{on: view==='news'}" @click="view='news'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm2 4v2h12V8H6zm0 4v2h12v-2H6zm0 4v2h8v-2H6z"/></svg>お知らせ管理
+      </a>
+      <p class="text-[9px] font-700 text-sub/70 px-3 pt-3 pb-1 tracking-widest">対応業務</p>
+      <a class="sidelink" :class="{on: view==='apps'}" @click="view='apps'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>応募管理
+        <span class="ml-auto bg-pinkdeep text-white text-[9px] font-700 rounded-full px-1.5 py-0.5">3</span>
+      </a>
+      <a class="sidelink" :class="{on: view==='inq'}" @click="view='inq'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>お問い合わせ
+        <span class="ml-auto bg-amber text-white text-[9px] font-700 rounded-full px-1.5 py-0.5">2</span>
+      </a>
+      <p class="text-[9px] font-700 text-sub/70 px-3 pt-3 pb-1 tracking-widest">設定</p>
+      <a class="sidelink" :class="{on: view==='masters'}" @click="view='masters'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>マスタ管理
+      </a>
+      <a class="sidelink" :class="{on: view==='settings'}" @click="view='settings'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94a7 7 0 0 0 .05-.94 7 7 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.3 7.3 0 0 0-1.62-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.8a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7 7 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.6.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.04.24.25.42.5.42h3.8c.25 0 .46-.18.5-.42l.36-2.54a7.3 7.3 0 0 0 1.62-.94l2.39.96c.21.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>サイト設定
+      </a>
+      <p class="text-[9px] font-700 text-sub/70 px-3 pt-3 pb-1 tracking-widest">リンク</p>
+      <a class="sidelink" href="index.html" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>サイトを表示
+      </a>
+      <a class="sidelink !text-err/80 hover:!bg-[#FDECEE] hover:!text-err" href="admin-login.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4V5z"/></svg>ログアウト
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="flex-1 min-w-0">
+
+    <!-- topbar -->
+    <header class="bg-white border-b border-line sticky top-0 z-40 px-5 h-[54px] flex items-center justify-between">
+      <h1 class="text-[15px] font-900" x-text="titles[view]"></h1>
+      <div class="flex items-center gap-3">
+        <span class="text-[11px] text-sub hidden sm:block">最終ログイン：2026.06.11 13:00</span>
+        <span class="flex items-center gap-2 bg-pinkpale rounded-full pl-1 pr-3 py-1">
+          <span class="w-6 h-6 rounded-full bg-pinkdeep text-white text-[10px] font-900 grid place-items-center">竹</span>
+          <span class="text-[11px] font-700">竹藤様（管理者）</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="p-5 max-w-[1100px]">
+
+      <!-- ============================================ -->
+      <!-- ダッシュボード -->
+      <!-- ============================================ -->
+      <section x-show="view==='dash'">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-white rounded-xl elev-1 p-4 border-t-4 border-pinkdeep">
+            <p class="text-[10px] font-700 text-sub">本日の応募</p>
+            <p class="text-[26px] font-900 text-pinkdeep leading-tight">5<span class="text-[12px] text-sub font-700 ml-1">件</span></p>
+            <p class="text-[10px] text-mint font-700 mt-1">▲ 前日比 +2件</p>
+          </div>
+          <div class="bg-white rounded-xl elev-1 p-4 border-t-4 border-amber">
+            <p class="text-[10px] font-700 text-sub">未対応の応募</p>
+            <p class="text-[26px] font-900 text-amber leading-tight">3<span class="text-[12px] text-sub font-700 ml-1">件</span></p>
+            <p class="text-[10px] text-sub mt-1">最古：今日 11:24</p>
+          </div>
+          <div class="bg-white rounded-xl elev-1 p-4 border-t-4 border-mint">
+            <p class="text-[10px] font-700 text-sub">公開中の店舗</p>
+            <p class="text-[26px] font-900 leading-tight">38<span class="text-[12px] text-sub font-700 ml-1">店</span></p>
+            <p class="text-[10px] text-sub mt-1">非公開 4店／審査中 2店</p>
+          </div>
+          <div class="bg-white rounded-xl elev-1 p-4 border-t-4 border-line">
+            <p class="text-[10px] font-700 text-sub">今月のPV</p>
+            <p class="text-[26px] font-900 leading-tight">24.3<span class="text-[12px] text-sub font-700 ml-1">千</span></p>
+            <p class="text-[10px] text-mint font-700 mt-1">▲ 前月比 +18%</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-[1.6fr_1fr] gap-3 mt-3">
+          <!-- 最近の応募 -->
+          <div class="bg-white rounded-xl elev-1 p-4">
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="text-[13px] font-900">最近の応募</h2>
+              <button class="text-[11px] font-700 text-pinkdeep" @click="view='apps'">すべて見る ›</button>
+            </div>
+            <table class="w-full tbl">
+              <thead><tr><th>日時</th><th>応募先</th><th>お名前</th><th>状態</th></tr></thead>
+              <tbody>
+                <template x-for="a in apps.slice(0,5)" :key="a.id">
+                  <tr class="cursor-pointer" @click="view='apps'">
+                    <td class="text-sub" x-text="a.at"></td>
+                    <td x-text="a.shop"></td>
+                    <td class="font-700" x-text="a.name+'（'+a.age+'）'"></td>
+                    <td><span class="badge" :class="stCls(a.st)" x-text="a.st"></span></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+          <!-- 即日体入サマリ（フロントの日付タブと連動） -->
+          <div class="bg-white rounded-xl elev-1 p-4">
+            <h2 class="text-[13px] font-900 mb-2">即日体入 受入可能日<span class="text-[10px] text-sub font-500 ml-1.5">フロント日付タブに自動反映</span></h2>
+            <div class="space-y-1.5">
+              <template x-for="d in dates" :key="d.label">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] w-16 flex-none" x-text="d.label"></span>
+                  <div class="flex-1 h-4 bg-graybg rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-pink to-pinkdeep rounded-full" :style="'width:'+(d.count/45*100)+'%'"></div>
+                  </div>
+                  <span class="text-[11px] font-900 text-pinkdeep w-10 text-right" x-text="d.count+'件'"></span>
+                </div>
+              </template>
+            </div>
+            <p class="text-[10px] text-sub bg-graybg rounded-lg px-3 py-2 mt-3">各店舗の「体入受入設定」から自動集計されます。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- 店舗・求人管理（一覧） -->
+      <!-- ============================================ -->
+      <section x-show="view==='shops'">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <div class="af flex-1 min-w-[200px]"><input type="search" placeholder="店舗名で検索"></div>
+          <select class="bg-white border border-outline rounded-lg px-3 py-2 text-[12px]"><option>すべてのエリア</option><option>北新地</option><option>ミナミ</option><option>梅田</option></select>
+          <select class="bg-white border border-outline rounded-lg px-3 py-2 text-[12px]"><option>すべての業種</option><option>キャバクラ</option><option>ラウンジ</option><option>会員制クラブ</option></select>
+          <select class="bg-white border border-outline rounded-lg px-3 py-2 text-[12px]"><option>すべての状態</option><option>公開</option><option>非公開</option><option>審査中</option></select>
+          <button class="btn-p rounded-lg px-4 py-2 text-[12px] font-700" @click="view='shopEdit'">＋ 新規店舗</button>
+        </div>
+        <div class="bg-white rounded-xl elev-1 overflow-x-auto">
+          <table class="w-full tbl min-w-[820px]">
+            <thead><tr><th>店舗</th><th>業種／エリア</th><th>体入時給</th><th>フラグ</th><th>体入受入</th><th>応募数</th><th>状態</th><th></th></tr></thead>
+            <tbody>
+              <template x-for="s in shops" :key="s.name">
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-2.5">
+                      <img :src="s.img" class="w-12 h-9 object-cover rounded-md flex-none" alt="">
+                      <span class="font-700" x-text="s.name"></span>
+                    </div>
+                  </td>
+                  <td class="text-sub" x-text="s.genre+'／'+s.area"></td>
+                  <td class="font-900 text-pinkdeep" x-text="s.wage+'円〜'"></td>
+                  <td>
+                    <div class="flex gap-1">
+                      <span class="badge b-new" x-show="s.urgent">急募</span>
+                      <span class="badge b-prog" x-show="s.pickup">注目</span>
+                    </div>
+                  </td>
+                  <td><span class="text-[11px]" x-text="s.taiken ? '今日OK' : '−'" :class="s.taiken ? 'text-mint font-700' : 'text-sub'"></span></td>
+                  <td><span class="font-700" x-text="s.appCount"></span></td>
+                  <td><span class="badge" :class="s.pub ? 'b-pub' : 'b-draft'" x-text="s.pub ? '公開' : '非公開'"></span></td>
+                  <td><button class="btn-o rounded-lg px-3 py-1.5 text-[11px] font-700" @click="view='shopEdit'">編集</button></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-sub mt-2">42店舗中 1〜8件を表示</p>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- 店舗編集（フロント全要素を網羅するフォーム） -->
+      <!-- ============================================ -->
+      <section x-show="view==='shopEdit'">
+        <button class="text-[11px] font-700 text-sub mb-3 flex items-center gap-1" @click="view='shops'">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 2L3 5.5 7 9"/></svg>店舗一覧に戻る
+        </button>
+
+        <!-- タブ -->
+        <div class="flex gap-1.5 mb-3 overflow-x-auto">
+          <template x-for="t in ['基本情報','写真','求人条件','こだわり・バッジ','体入受入','募集要項','公開設定']" :key="t">
+            <button class="chip-t flex-none" :class="{on: shopTab===t}" @click="shopTab=t" x-text="t"></button>
+          </template>
+        </div>
+
+        <div class="bg-white rounded-xl elev-1 p-5">
+          <!-- 基本情報 -->
+          <div x-show="shopTab==='基本情報'" class="grid sm:grid-cols-2 gap-4">
+            <div class="af"><p class="af-label">店舗名<span class="req">必須</span></p><input value="Club LUMINA"></div>
+            <div class="af"><p class="af-label">店舗名カナ・読み</p><input value="クラブ ルミナ"></div>
+            <div class="af"><p class="af-label">業種<span class="req">必須</span></p><select><option>会員制クラブ</option><option>キャバクラ</option><option>ラウンジ</option><option>ガールズバー</option><option>スナック</option><option>コンカフェ</option></select></div>
+            <div class="sm:col-span-1">
+              <p class="af-label">この店舗の求人</p>
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 border border-pinkline bg-pinkpale/50 rounded-lg px-3 py-2">
+                  <span class="w-2 h-2 rounded-full bg-pinkdeep flex-none"></span>
+                  <span class="text-[11px] font-700 flex-1">♀ 女性キャスト求人</span>
+                  <span class="badge b-pub">公開中</span>
+                  <span class="text-[10px] text-sub">このページの「求人条件」タブで編集</span>
+                </div>
+                <div class="flex items-center gap-2 border border-[#BFD9FB] bg-[#EAF2FE] rounded-lg px-3 py-2">
+                  <span class="w-2 h-2 rounded-full bg-[#2D7DE0] flex-none"></span>
+                  <span class="text-[11px] font-700 flex-1">♂ 男性スタッフ求人　1件</span>
+                  <button class="text-[10px] font-700 text-[#2D7DE0] border border-[#2D7DE0] rounded px-2.5 py-1 hover:bg-[#2D7DE0] hover:text-white transition" @click="view='menJobs'">男性求人管理へ</button>
+                </div>
+              </div>
+            </div>
+            <div class="af"><p class="af-label">エリア<span class="req">必須</span></p><select><option>北新地</option><option>ミナミ</option><option>梅田</option><option>京橋</option><option>天王寺・阿倍野</option><option>十三</option></select></div>
+            <div class="af sm:col-span-2"><p class="af-label">住所（表示用）</p><input value="大阪府大阪市北区曽根崎新地1-X-X ◯◯ビル5F"></div>
+            <div class="af"><p class="af-label">最寄駅・アクセス</p><input value="北新地駅 徒歩3分／西梅田駅 徒歩5分"></div>
+            <div class="af"><p class="af-label">営業時間</p><input value="20:00〜翌1:00（日祝定休）"></div>
+            <div class="af"><p class="af-label">電話番号（応募受付）</p><input value="06-0000-0000"></div>
+            <div class="af"><p class="af-label">LINE公式アカウントURL</p><input value="https://lin.ee/xxxxx"></div>
+            <div class="af"><p class="af-label">在籍数（表示用）</p><input value="キャスト25名（20代前半〜30代前半が中心）"></div>
+            <div class="af sm:col-span-2"><p class="af-label">お店からのメッセージ（詳細ページ）</p><textarea rows="3">北新地の超一等地にある会員制クラブ「LUMINA」です。落ち着いた客層と上質な空間で…</textarea></div>
+            <div class="af sm:col-span-2"><p class="af-label">一覧用紹介文（80字推奨）</p><textarea rows="2" x-model="intro" maxlength="120"></textarea>
+              <p class="text-[10px] mt-1 text-right" :class="intro.length>80 ? 'text-err font-700' : 'text-sub'"><span x-text="intro.length"></span> / 80字 <span x-show="intro.length>80" x-cloak>— 一覧カードで省略される可能性があります</span></p></div>
+          </div>
+
+          <!-- 写真 -->
+          <div x-show="shopTab==='写真'">
+            <p class="text-[11px] text-sub mb-3">最大5枚。ドラッグで並び替え（1枚目がメイン写真として一覧・詳細に表示されます）</p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <template x-for="(p,i) in ['shop-01','shop-03','shop-06','shop-08']" :key="p">
+                <div class="relative group cursor-grab">
+                  <img :src="'assets/img/shop/'+p+'.jpg'" class="w-full aspect-[4/3] object-cover rounded-lg" alt="">
+                  <span class="absolute top-1 left-1 bg-black/55 text-white text-[9px] font-700 rounded px-1.5 py-0.5" x-text="i===0 ? 'メイン' : i+1"></span>
+                  <button class="absolute top-1 right-1 w-5 h-5 bg-white/90 rounded-full text-err text-[10px] font-900 opacity-0 group-hover:opacity-100 transition">✕</button>
+                </div>
+              </template>
+              <button class="aspect-[4/3] border-2 border-dashed border-outline rounded-lg grid place-items-center text-sub hover:border-pinkdeep hover:text-pinkdeep transition">
+                <span class="text-center text-[11px] font-700">＋<br>追加</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 求人条件 -->
+          <div x-show="shopTab==='求人条件'" class="grid sm:grid-cols-2 gap-4">
+            <div class="af"><p class="af-label">職種<span class="req">必須</span></p><input value="フロアレディ（接客・ドリンク提供）"></div>
+            <div></div>
+            <div class="af"><p class="af-label">体入時給（下限）<span class="req">必須</span></p><input type="number" value="8000"></div>
+            <div class="af"><p class="af-label">体入時給保証</p><select><option>何時間でも保証</option><option>3時間まで保証</option><option>保証なし</option></select></div>
+            <div class="af"><p class="af-label">本入時給（下限）</p><input type="number" value="6000"></div>
+            <div class="af"><p class="af-label">本入時給（上限）</p><input type="number" value="12000"></div>
+            <div class="af"><p class="af-label">勤務時間</p><input value="20:00〜翌1:00（週1日・1日3時間〜OK）"></div>
+            <div class="af"><p class="af-label">応募資格</p><input value="18歳以上（高校生不可）／未経験者大歓迎"></div>
+            <div class="af sm:col-span-2"><p class="af-label">待遇（／区切りで詳細ページに表示）</p><textarea rows="2">全額日払い／送りあり（大阪市内・神戸・京都方面）／ノルマなし／ヘアメイク無料／衣装貸出／各種バック充実</textarea></div>
+            <div class="af"><p class="af-label">服装</p><input value="ドレス貸出あり（私服出勤OK）"></div>
+            <div class="af"><p class="af-label">掲載期限（JobPosting validThrough）</p><input type="date" value="2026-09-30"></div>
+          </div>
+
+          <!-- こだわり・バッジ -->
+          <div x-show="shopTab==='こだわり・バッジ'">
+            <p class="af-label mb-2">こだわり条件（検索フィルター・詳細ページのチップに反映）</p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <template x-for="c in features" :key="c.n">
+                <button class="chip-t" :class="{on: c.on}" @click="c.on=!c.on" x-text="c.n"></button>
+              </template>
+            </div>
+            <p class="af-label mb-2">一覧カードに表示するバッジ（最大3つ・表示順）</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="chip-t on">即日体入</span>
+              <span class="chip-t on">全額日払い</span>
+              <span class="chip-t on">送りあり</span>
+            </div>
+            <div class="mt-5 space-y-3">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <span class="toggle on"></span>
+                <span class="text-[12px] font-700">「今週急募」に表示する<span class="text-sub font-500 ml-1">（トップページ急募セクション）</span></span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <span class="toggle"></span>
+                <span class="text-[12px] font-700">「注目の求人」にピックアップ<span class="text-sub font-500 ml-1">（並び順を優先）</span></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 体入受入 -->
+          <div x-show="shopTab==='体入受入'">
+            <p class="text-[11px] text-sub mb-3">受入可能な日にチェック。トップページの「即日体入できる日から探す」の件数に自動集計されます。</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <template x-for="d in ['今日 6/11','明日 6/12','6/13(土)','6/14(日)','6/15(月)','6/16(火)','6/17(水)','6/18(木)']" :key="d">
+                <label class="flex items-center gap-2 border border-outline rounded-lg px-3 py-2.5 cursor-pointer hover:border-pinkdeep transition">
+                  <input type="checkbox" checked class="w-4 h-4 accent-[#E14C7E]">
+                  <span class="text-[12px] font-700" x-text="d"></span>
+                </label>
+              </template>
+            </div>
+            <label class="flex items-center gap-3 cursor-pointer mt-4">
+              <span class="toggle on"></span>
+              <span class="text-[12px] font-700">即日体入OKバッジを表示</span>
+            </label>
+          </div>
+
+          <!-- 募集要項 -->
+          <div x-show="shopTab==='募集要項'">
+            <p class="text-[11px] text-sub mb-3">店舗詳細ページのFAQ（よくある質問）。FAQPage構造化データとして出力されます。</p>
+            <div class="space-y-2.5">
+              <template x-for="(f,i) in shopFaqs" :key="i">
+                <div class="border border-outline rounded-lg p-3 flex gap-3 items-start">
+                  <span class="text-pinkdeep font-900 text-[12px] mt-1 flex-none" x-text="'Q'+(i+1)"></span>
+                  <div class="flex-1 space-y-1.5 af">
+                    <input :value="f.q">
+                    <textarea rows="2" x-text="f.a"></textarea>
+                  </div>
+                  <button class="text-err text-[11px] font-700 flex-none mt-1">削除</button>
+                </div>
+              </template>
+              <button class="btn-o rounded-lg px-4 py-2 text-[12px] font-700 w-full">＋ 質問を追加</button>
+            </div>
+          </div>
+
+          <!-- 公開設定 -->
+          <div x-show="shopTab==='公開設定'" class="space-y-4 max-w-md">
+            <div class="af"><p class="af-label">公開状態</p>
+              <select><option>公開</option><option>非公開（下書き）</option><option>審査中</option></select>
+            </div>
+            <div class="af"><p class="af-label">URLスラッグ</p><input value="club-lumina"></div>
+            <div class="af"><p class="af-label">SEOタイトル（空欄なら自動生成）</p><input placeholder="Club LUMINA（ルミナ）の求人｜北新地の会員制クラブ…"></div>
+            <div class="af"><p class="af-label">SEOディスクリプション（空欄なら自動生成）</p><textarea rows="2" placeholder="北新地の会員制クラブ「Club LUMINA」のキャスト求人。体入時給8,000円〜…"></textarea></div>
+            <div class="bg-graybg rounded-lg px-4 py-3 text-[11px] text-sub">
+              <p class="font-700">自動出力される構造化データ</p>
+              <p class="mt-1">JobPosting（Googleしごと検索）／ BreadcrumbList ／ FAQPage — 上記フォームの内容から自動生成されます。</p>
+            </div>
+          </div>
+
+          <div class="flex gap-2.5 mt-6 pt-4 border-t border-line">
+            <button class="btn-p rounded-lg px-7 py-2.5 text-[12.5px] font-700 flex items-center gap-2" :disabled="saving" :class="{'opacity-70':saving}" @click="save()"><svg x-show="saving" x-cloak class="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 2a10 10 0 0 1 10 10" opacity=".9"/></svg><span x-text="saving ? '保存中…' : '保存する'"></span></button>
+            <button class="btn-o rounded-lg px-5 py-2.5 text-[12.5px] font-700">プレビュー</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- 応募管理 -->
+      <!-- ============================================ -->
+      <section x-show="view==='apps'">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <select class="bg-white border border-outline rounded-lg px-3 py-2 text-[12px]"><option>すべての店舗</option><option>Club LUMINA</option><option>Lounge AILE</option></select>
+          <select class="bg-white border border-outline rounded-lg px-3 py-2 text-[12px]"><option>すべての状態</option><option>未対応</option><option>連絡済</option><option>体入確定</option><option>入店</option><option>不採用・辞退</option></select>
+          <span class="flex-1"></span>
+          <button class="btn-o rounded-lg px-4 py-2 text-[12px] font-700 flex items-center gap-1.5" @click="showToast('応募データCSVをダウンロードしました（操作ログに記録）')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>CSV出力
+          </button>
+        </div>
+        <div class="bg-white rounded-xl elev-1 overflow-x-auto">
+          <table class="w-full tbl min-w-[880px]">
+            <thead><tr><th>応募日時</th><th>応募先</th><th>お名前</th><th>年齢</th><th>連絡先／希望</th><th>体入希望</th><th>ステータス</th><th>メモ</th></tr></thead>
+            <tbody>
+              <template x-for="a in apps" :key="a.id">
+                <tr>
+                  <td class="text-sub whitespace-nowrap" x-text="a.at"></td>
+                  <td class="font-700" x-text="a.shop"></td>
+                  <td x-text="a.name"></td>
+                  <td x-text="a.age+'歳'"></td>
+                  <td>
+                    <span x-text="a.tel"></span>
+                    <span class="badge b-prog ml-1" x-text="a.pref"></span>
+                    <button x-show="a.pref==='LINE'" class="block mt-1 text-[10px] font-700 text-[#06C755] border border-[#06C755] rounded px-2 py-0.5 hover:bg-[#06C755] hover:text-white transition" title="LINE友だち追加リンクをSMSで送信" @click="showToast('友だち追加リンクをSMSで送信しました')">友だち追加SMS送信</button>
+                  </td>
+                  <td x-text="a.day"></td>
+                  <td>
+                    <select class="border border-outline rounded-lg px-2 py-1 text-[11px] font-700" :class="stCls(a.st)" x-model="a.st">
+                      <option>未対応</option><option>連絡済</option><option>体入確定</option><option>入店</option><option>不採用・辞退</option>
+                    </select>
+                  </td>
+                  <td><input class="border border-outline rounded-lg px-2 py-1 text-[11px] w-32" :value="a.memo" placeholder="対応メモ"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[10px] text-sub mt-2">※ 応募データは個人情報です。CSV出力は管理者権限のみ・操作ログが記録されます。</p>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- 男性スタッフ求人（一覧） -->
+      <!-- ============================================ -->
+      <section x-show="view==='menJobs'">
+        <!-- 掲載先バナー（迷わない仕掛け①: どこに載るかを常時明示） -->
+        <div class="flex items-center gap-3 bg-[#EAF2FE] border border-[#BFD9FB] rounded-xl px-4 py-3 mb-3">
+          <span class="w-8 h-8 rounded-full bg-[#10151F] grid place-items-center flex-none text-[#4A9EFF] font-900 text-[13px]">♂</span>
+          <p class="text-[11.5px] text-[#1E4E8C] leading-snug">このセクションの求人は<strong>男性版ページ（ダークデザイン）</strong>に掲載されます。女性キャスト求人は「店舗・女性求人」から編集してください。</p>
+          <a href="men-jobs.html" target="_blank" class="ml-auto flex-none text-[11px] font-700 text-[#2D7DE0] border border-[#2D7DE0] rounded-lg px-3 py-1.5 hover:bg-[#2D7DE0] hover:text-white transition whitespace-nowrap">男性版ページを見る ↗</a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <select class="bg-white border border-outline rounded-lg px-3 py-2 text-[12px]"><option>すべての店舗</option><option>Club LUMINA</option><option>CLUB ZÉRO</option></select>
+          <select class="bg-white border border-outline rounded-lg px-3 py-2 text-[12px]"><option>すべての職種</option><option>黒服（フロアスタッフ）</option><option>ホールスタッフ（ボーイ）</option><option>送りドライバー</option><option>キッチン・調理</option><option>店長候補・幹部候補</option><option>事務・経理</option></select>
+          <span class="flex-1"></span>
+          <button class="rounded-lg px-4 py-2 text-[12px] font-700 text-white bg-[#2D7DE0] hover:bg-[#1E63BC] transition" @click="view='menJobEdit'">＋ 男性求人を追加</button>
+        </div>
+        <div class="bg-white rounded-xl elev-1 overflow-x-auto">
+          <table class="w-full tbl min-w-[760px]">
+            <thead><tr><th>求人タイトル</th><th>店舗</th><th>職種</th><th>雇用形態</th><th>給与</th><th>応募数</th><th>状態</th><th></th></tr></thead>
+            <tbody>
+              <template x-for="j in menJobs" :key="j.title">
+                <tr>
+                  <td class="font-700 text-[#2D7DE0]" x-text="j.title"></td>
+                  <td x-text="j.shop"></td>
+                  <td class="text-sub" x-text="j.type"></td>
+                  <td><span class="badge" :class="j.emp==='正社員' ? 'b-new' : 'b-prog'" x-text="j.emp"></span></td>
+                  <td class="font-900 text-[#B8860B]" x-text="j.pay"></td>
+                  <td><span class="font-700" x-text="j.apps"></span></td>
+                  <td><span class="badge" :class="j.pub ? 'b-pub' : 'b-draft'" x-text="j.pub ? '公開' : '非公開'"></span></td>
+                  <td><button class="btn-o rounded-lg px-3 py-1.5 text-[11px] font-700" @click="view='menJobEdit'">編集</button></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- 男性求人 編集（ライブプレビュー付き） -->
+      <!-- ============================================ -->
+      <section x-show="view==='menJobEdit'">
+        <button class="text-[11px] font-700 text-sub mb-3 flex items-center gap-1" @click="view='menJobs'">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 2L3 5.5 7 9"/></svg>男性求人一覧に戻る
+        </button>
+
+        <div class="grid lg:grid-cols-[1.5fr_1fr] gap-3 items-start">
+          <!-- 入力フォーム -->
+          <div class="bg-white rounded-xl elev-1 p-5 space-y-5 border-t-4 border-[#2D7DE0]">
+            <p class="flex items-center gap-2 text-[11px] font-700 text-[#1E4E8C] bg-[#EAF2FE] rounded-lg px-3 py-2 -mt-1">
+              <span class="w-5 h-5 rounded-full bg-[#10151F] grid place-items-center text-[#4A9EFF] text-[10px] flex-none">♂</span>
+              男性版ページに掲載される求人です — 入力内容は右のプレビューに即時反映されます
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="af"><p class="af-label">店舗<span class="req">必須</span></p>
+                <select x-model="mj.shop"><option>Club LUMINA</option><option>CLUB ZÉRO</option><option>Lounge AILE</option><option>Club Étoile</option></select>
+              </div>
+              <div class="af"><p class="af-label">職種<span class="req">必須</span></p>
+                <select x-model="mj.type"><option>黒服（フロアスタッフ）</option><option>ホールスタッフ（ボーイ）</option><option>送りドライバー</option><option>キッチン・調理</option><option>店長候補・幹部候補</option><option>事務・経理</option></select>
+                <p class="text-[9px] text-sub mt-1">男性版TOP「職種から探す」の分類に使われます</p>
+              </div>
+            </div>
+
+            <div class="af"><p class="af-label">求人タイトル<span class="req">必須</span></p>
+              <input x-model="mj.title" placeholder="例）黒服（フロア責任者候補）">
+              <p class="text-[9px] text-sub mt-1">求人カードと詳細ページの見出しになります</p>
+            </div>
+
+            <div>
+              <p class="af-label">雇用形態<span class="req">必須</span></p>
+              <div class="flex gap-1.5">
+                <template x-for="e in ['正社員','アルバイト','業務委託']" :key="e">
+                  <button class="chip-t" :class="{on: mj.emp===e}" @click="mj.emp=e" x-text="e"></button>
+                </template>
+              </div>
+            </div>
+
+            <!-- 給与（迷わない仕掛け②: タイプ切替で単位が変わる＋表示例をその場に出す） -->
+            <div>
+              <p class="af-label">給与<span class="req">必須</span></p>
+              <div class="flex gap-1.5 mb-2">
+                <template x-for="p in ['月給','日給','時給']" :key="p">
+                  <button class="chip-t" :class="{on: mj.payType===p}" @click="mj.payType=p" x-text="p"></button>
+                </template>
+              </div>
+              <div class="flex items-center gap-2 af">
+                <input type="number" x-model="mj.payMin" class="!w-24 text-right" placeholder="35">
+                <span class="text-[12px] font-700 text-sub" x-text="mjUnit()+' 〜'"></span>
+                <input type="number" x-model="mj.payMax" class="!w-24 text-right" placeholder="50">
+                <span class="text-[12px] font-700 text-sub" x-text="mjUnit()+'（上限は任意）'"></span>
+              </div>
+              <p class="text-[10px] mt-1.5 font-700" :class="mj.payMin ? 'text-[#2D7DE0]' : 'text-err'">
+                フロント表示：<span x-text="mjPayLabel()"></span>
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="af"><p class="af-label">勤務時間</p><input value="19:00〜翌2:00（実働7時間／休憩あり）"></div>
+              <div class="af"><p class="af-label">休日</p><input value="週休1日＋月1日希望休（日祝店休）"></div>
+            </div>
+            <div class="af"><p class="af-label">待遇（／区切りで詳細ページに表示）</p><textarea rows="2">寮完備（家具家電付き・月2万円）／日払い対応／賄いあり／昇給随時／スーツ貸与／独立支援制度</textarea></div>
+
+            <div>
+              <p class="af-label">こだわり条件（検索・チップ表示）</p>
+              <div class="flex flex-wrap gap-1.5">
+                <template x-for="c in mjFeatures" :key="c.n">
+                  <button class="chip-t" :class="{on: c.on}" @click="c.on=!c.on" x-text="c.n"></button>
+                </template>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="af"><p class="af-label">公開状態</p>
+                <select x-model="mj.pub"><option>公開</option><option>非公開（下書き）</option></select>
+              </div>
+              <div class="af"><p class="af-label">掲載期限（JobPosting validThrough）</p><input type="date" value="2026-09-30"></div>
+            </div>
+
+            <div class="flex gap-2.5 pt-4 border-t border-line">
+              <button class="rounded-lg px-7 py-2.5 text-[12.5px] font-700 text-white bg-[#2D7DE0] hover:bg-[#1E63BC] transition flex items-center gap-2" :disabled="saving" :class="{'opacity-70':saving}" @click="save()">
+                <svg x-show="saving" x-cloak class="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 2a10 10 0 0 1 10 10" opacity=".9"/></svg>
+                <span x-text="saving ? '保存中…' : '保存する'"></span>
+              </button>
+              <a href="men-job.html" target="_blank" class="btn-o rounded-lg px-5 py-2.5 text-[12.5px] font-700">実ページでプレビュー ↗</a>
+            </div>
+          </div>
+
+          <!-- ライブプレビュー（迷わない仕掛け③: 男性版の実際の見た目をその場で再現） -->
+          <div class="lg:sticky lg:top-[70px]">
+            <p class="text-[10px] font-700 text-sub mb-1.5 flex items-center gap-1.5">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#2D7DE0"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>
+              掲載プレビュー（男性版ページのカード）
+            </p>
+            <div class="rounded-xl p-4 elev-2" style="background:#10151F">
+              <div class="rounded-xl overflow-hidden" style="background:#1A2230;border:1px solid #2A3447">
+                <div class="flex">
+                  <img src="assets/img/shop/shop-01.jpg" class="w-[92px] object-cover flex-none opacity-85" alt="">
+                  <div class="p-3 min-w-0 flex-1">
+                    <div class="flex flex-wrap gap-1 mb-1">
+                      <template x-for="b in mjFeatures.filter(x=>x.on).slice(0,3)" :key="b.n">
+                        <span class="text-[8.5px] font-700 rounded px-1.5 py-[2px]" style="background:#1A2C45;color:#4A9EFF" x-text="b.n"></span>
+                      </template>
+                    </div>
+                    <h3 class="text-[12.5px] font-900 leading-tight" style="color:#4A9EFF" x-text="mj.title || '（タイトル未入力）'"></h3>
+                    <p class="text-[9px] mt-0.5" style="color:#8E99AB"><span x-text="mj.shop"></span>／北新地・<span x-text="mj.emp"></span></p>
+                    <p class="mt-1.5 text-[10px] font-900" style="color:#D4A95C">給与 <span class="text-[13px]" x-text="mjPayLabel()"></span></p>
+                  </div>
+                </div>
+                <div class="flex text-[9.5px] font-700" style="border-top:1px solid #2A3447">
+                  <span class="flex-1 text-center py-2" style="color:#E8EAEF;border-right:1px solid #2A3447">📞 電話で応募</span>
+                  <span class="flex-1 text-center py-2" style="color:#06C755">LINE で応募</span>
+                </div>
+              </div>
+              <p class="text-center text-[8.5px] mt-2" style="color:#8E99AB">↑ men.html「注目の男性スタッフ求人」での表示</p>
+            </div>
+            <div class="bg-graybg rounded-lg px-3.5 py-2.5 mt-2 text-[9.5px] text-sub leading-relaxed">
+              💡 保存すると男性版ページに即時反映。JobPosting構造化データ（Googleしごと検索）もこの内容から自動生成されます。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- お知らせ管理 -->
+      <!-- ============================================ -->
+      <section x-show="view==='news'">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex gap-1.5">
+            <button class="chip-t on">すべて</button><button class="chip-t">新着店舗</button><button class="chip-t">お知らせ</button><button class="chip-t">コラム</button>
+          </div>
+          <button class="btn-p rounded-lg px-4 py-2 text-[12px] font-700">＋ 新規作成</button>
+        </div>
+        <div class="bg-white rounded-xl elev-1 overflow-x-auto">
+          <table class="w-full tbl min-w-[640px]">
+            <thead><tr><th>公開日</th><th>カテゴリ</th><th>タイトル</th><th>状態</th><th></th></tr></thead>
+            <tbody>
+              <template x-for="n in newsList" :key="n.t">
+                <tr>
+                  <td class="text-sub whitespace-nowrap" x-text="n.d"></td>
+                  <td><span class="badge" :class="n.cat==='新着店舗' ? 'b-new' : (n.cat==='コラム' ? 'b-draft' : 'b-done')" x-text="n.cat"></span></td>
+                  <td class="font-700" x-text="n.t"></td>
+                  <td><span class="badge" :class="n.pub ? 'b-pub' : 'b-draft'" x-text="n.pub ? '公開' : '下書き'"></span></td>
+                  <td class="whitespace-nowrap">
+                    <button class="btn-o rounded-lg px-3 py-1.5 text-[11px] font-700">編集</button>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-white rounded-xl elev-1 p-5 mt-3">
+          <h2 class="text-[13px] font-900 mb-3">記事編集（エディタ）</h2>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="af sm:col-span-2"><p class="af-label">タイトル<span class="req">必須</span></p><input value="北新地エリアに会員制クラブ3店舗が新たに掲載されました"></div>
+            <div class="af"><p class="af-label">カテゴリ</p><select><option>新着店舗</option><option>お知らせ</option><option>コラム</option></select></div>
+          </div>
+          <div class="af mt-4"><p class="af-label">本文（見出し・リスト・店舗リンク埋め込み対応のリッチエディタ）</p>
+            <div class="border border-outline rounded-lg">
+              <div class="flex gap-1 border-b border-line px-2 py-1.5 text-[11px] text-sub">
+                <button class="px-2 py-1 rounded hover:bg-graybg font-900">B</button>
+                <button class="px-2 py-1 rounded hover:bg-graybg">H2</button>
+                <button class="px-2 py-1 rounded hover:bg-graybg">リスト</button>
+                <button class="px-2 py-1 rounded hover:bg-graybg">リンク</button>
+                <button class="px-2 py-1 rounded hover:bg-graybg text-pinkdeep font-700">店舗カード挿入</button>
+              </div>
+              <textarea rows="5" class="!border-0 !shadow-none" style="border:none">いつもZENITH求人をご利用いただきありがとうございます。
+
+このたび、厳正な審査を通過した北新地エリアの会員制クラブ3店舗の掲載を開始しました。…</textarea>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4 mt-4">
+            <div class="af"><p class="af-label">公開日</p><input type="date" value="2026-06-10"></div>
+            <div class="af"><p class="af-label">状態</p><select><option>公開</option><option>下書き</option></select></div>
+          </div>
+          <div class="flex gap-2.5 mt-5 pt-4 border-t border-line">
+            <button class="btn-p rounded-lg px-7 py-2.5 text-[12.5px] font-700 flex items-center gap-2" :disabled="saving" :class="{'opacity-70':saving}" @click="save()"><svg x-show="saving" x-cloak class="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 2a10 10 0 0 1 10 10" opacity=".9"/></svg><span x-text="saving ? '保存中…' : '保存する'"></span></button>
+            <button class="btn-o rounded-lg px-5 py-2.5 text-[12.5px] font-700">プレビュー</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- お問い合わせ管理 -->
+      <!-- ============================================ -->
+      <section x-show="view==='inq'">
+        <div class="flex gap-1.5 mb-3">
+          <button class="chip-t on">すべて（6）</button>
+          <button class="chip-t">求職者（2）</button>
+          <button class="chip-t">店舗様（3）</button>
+          <button class="chip-t">その他（1）</button>
+        </div>
+        <div class="bg-white rounded-xl elev-1 overflow-x-auto">
+          <table class="w-full tbl min-w-[760px]">
+            <thead><tr><th>受信日時</th><th>種別</th><th>お名前／店舗</th><th>連絡先</th><th>内容</th><th>状態</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="text-sub">今日 12:40</td><td><span class="badge b-new">店舗様</span></td>
+                <td class="font-700">Lounge ◯◯（田中様）</td><td>06-1234-5678</td>
+                <td class="max-w-[220px] truncate">北新地のラウンジです。キャスト3名の急募を検討して…</td>
+                <td><span class="badge b-prog">未対応</span></td>
+              </tr>
+              <tr>
+                <td class="text-sub">今日 10:15</td><td><span class="badge b-done">求職者</span></td>
+                <td class="font-700">はな様</td><td>090-xxxx-xxxx</td>
+                <td class="max-w-[220px] truncate">お酒が飲めなくても働けるお店はありますか？</td>
+                <td><span class="badge b-prog">未対応</span></td>
+              </tr>
+              <tr>
+                <td class="text-sub">昨日 22:03</td><td><span class="badge b-new">店舗様</span></td>
+                <td class="font-700">Club ◯◯（佐藤様）</td><td>info@example.com</td>
+                <td class="max-w-[220px] truncate">掲載プランの料金について見積りをお願いします。</td>
+                <td><span class="badge b-done">対応済</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- マスタ管理 -->
+      <!-- ============================================ -->
+      <section x-show="view==='masters'">
+        <p class="text-[11px] text-sub mb-3">検索フィルター・ナビ・リンク集に使われるマスタです。並び順はドラッグで変更（フロントの表示順に反映）。</p>
+        <div class="grid lg:grid-cols-3 gap-3">
+          <div class="bg-white rounded-xl elev-1 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-[13px] font-900">エリア</h2>
+              <button class="btn-o rounded-lg px-3 py-1.5 text-[11px] font-700">＋ 追加</button>
+            </div>
+            <ul class="space-y-1.5">
+              <template x-for="a in [['北新地',40,'大阪市内'],['ミナミ',37,'大阪市内'],['梅田・キタ',12,'大阪市内'],['京橋',17,'大阪市内'],['十三',5,'大阪市内'],['天王寺・阿倍野',8,'大阪市内'],['堺東・岸和田',10,'大阪府下']]" :key="a[0]">
+                <li class="flex items-center gap-2 border border-line rounded-lg px-3 py-2 cursor-grab">
+                  <svg width="10" height="14" viewBox="0 0 10 16" fill="#C9BCC2"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg>
+                  <span class="text-[12px] font-700 flex-1" x-text="a[0]"></span>
+                  <span class="text-[9px] text-sub" x-text="a[2]"></span>
+                  <span class="text-[10px] font-900 text-pinkdeep" x-text="'('+a[1]+')'"></span>
+                </li>
+              </template>
+            </ul>
+            <p class="text-[9px] text-sub mt-2">グループ（大阪市内／府下）とエリア別SEOテキストも編集可</p>
+          </div>
+          <div class="bg-white rounded-xl elev-1 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-[13px] font-900">業種</h2>
+              <button class="btn-o rounded-lg px-3 py-1.5 text-[11px] font-700">＋ 追加</button>
+            </div>
+            <ul class="space-y-1.5">
+              <template x-for="g in [['キャバクラ',58],['ラウンジ',42],['会員制クラブ',25],['ガールズバー',31],['スナック',18],['コンカフェ',12]]" :key="g[0]">
+                <li class="flex items-center gap-2 border border-line rounded-lg px-3 py-2 cursor-grab">
+                  <svg width="10" height="14" viewBox="0 0 10 16" fill="#C9BCC2"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg>
+                  <span class="text-[12px] font-700 flex-1" x-text="g[0]"></span>
+                  <span class="text-[10px] font-900 text-pinkdeep" x-text="'('+g[1]+')'"></span>
+                </li>
+              </template>
+            </ul>
+            <p class="text-[9px] text-sub mt-2">業種別の解説文（genres.html）も編集可</p>
+          </div>
+          <div class="bg-white rounded-xl elev-1 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-[13px] font-900">こだわり条件・タグ</h2>
+              <button class="btn-o rounded-lg px-3 py-1.5 text-[11px] font-700">＋ 追加</button>
+            </div>
+            <ul class="space-y-1.5">
+              <template x-for="f in [['全額日払いOK',1],['未経験歓迎',1],['週1・短期OK',0],['送りあり',0],['ノルマなし',0],['体入時給保証',0],['私服OK',1],['高時給',1]]" :key="f[0]">
+                <li class="flex items-center gap-2 border border-line rounded-lg px-3 py-2 cursor-grab">
+                  <svg width="10" height="14" viewBox="0 0 10 16" fill="#C9BCC2"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg>
+                  <span class="text-[12px] font-700 flex-1" x-text="f[0]"></span>
+                  <span class="badge" :class="f[1] ? 'b-new' : 'b-draft'" x-text="f[1] ? '人気タグ' : '通常'"></span>
+                </li>
+              </template>
+            </ul>
+            <p class="text-[9px] text-sub mt-2">「人気タグ」はトップの#タグ欄に表示</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- サイト設定 -->
+      <!-- ============================================ -->
+      <section x-show="view==='settings'">
+        <div class="grid lg:grid-cols-2 gap-3">
+          <div class="bg-white rounded-xl elev-1 p-5 space-y-4">
+            <h2 class="text-[13px] font-900">連絡先設定</h2>
+            <div class="af"><p class="af-label">サイト代表電話番号</p><input value="06-0000-0000"></div>
+            <div class="af"><p class="af-label">LINE公式アカウントURL（全CTA共通）</p><input value="https://lin.ee/xxxxx"></div>
+            <div class="af"><p class="af-label">応募通知メール（管理者宛・複数可）</p><input value="info@zenith2026.com"></div>
+            <p class="text-[10px] text-sub bg-graybg rounded-lg px-3 py-2">※ ヒーロー画像・キャッチコピー等のデザイン要素はテンプレート固定です。変更が必要な場合は制作元までご連絡ください。</p>
+          </div>
+          <div class="bg-white rounded-xl elev-1 p-5 space-y-4">
+            <h2 class="text-[13px] font-900">計測・スパム対策</h2>
+            <div class="af"><p class="af-label">GA4 測定ID</p><input value="G-XXXXXXXXXX"></div>
+            <div class="af"><p class="af-label">GTM コンテナID</p><input value="GTM-XXXXXXX"></div>
+            <div class="af"><p class="af-label">reCAPTCHA サイトキー</p><input value="6LxxXXXX…"></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl elev-1 p-5 mt-3">
+          <h2 class="text-[13px] font-900 mb-3">ユーザー・権限</h2>
+          <table class="w-full tbl">
+            <thead><tr><th>名前</th><th>メール</th><th>権限</th><th>最終ログイン</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="font-700">竹藤様</td><td>takefuji@zenith2026.com</td><td><span class="badge b-new">管理者</span></td><td class="text-sub">今日 13:00</td><td><button class="btn-o rounded-lg px-3 py-1.5 text-[11px] font-700">編集</button></td></tr>
+              <tr><td class="font-700">灰谷様</td><td>haitani@zenith2026.com</td><td><span class="badge b-new">管理者</span></td><td class="text-sub">昨日 18:22</td><td><button class="btn-o rounded-lg px-3 py-1.5 text-[11px] font-700">編集</button></td></tr>
+              <tr><td class="font-700">運営スタッフ</td><td>staff@zenith2026.com</td><td><span class="badge b-prog">編集者（応募・お知らせのみ）</span></td><td class="text-sub">今日 09:45</td><td><button class="btn-o rounded-lg px-3 py-1.5 text-[11px] font-700">編集</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex gap-2.5 mt-4">
+          <button class="btn-p rounded-lg px-7 py-2.5 text-[12.5px] font-700 flex items-center gap-2" :disabled="saving" :class="{'opacity-70':saving}" @click="save()"><svg x-show="saving" x-cloak class="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 2a10 10 0 0 1 10 10" opacity=".9"/></svg><span x-text="saving ? '保存中…' : '設定を保存'"></span></button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== スナックバー（保存フィードバック） ===== -->
+<div x-show="toast" x-cloak
+     x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-3"
+     x-transition:leave="transition ease-in duration-200" x-transition:leave-end="opacity-0 translate-y-3"
+     class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] bg-[#2A3447] text-white text-[12px] font-700 rounded-full pl-3.5 pr-5 py-3 elev-3 flex items-center gap-2.5 whitespace-nowrap">
+  <span class="w-5 h-5 rounded-full bg-mint grid place-items-center flex-none">
+    <svg width="11" height="11" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l2.5 2.5L9 3.5"/></svg>
+  </span>
+  <span x-text="toast"></span>
+</div>
+
+<script>
+function admin(){
+  return {
+    view:'dash', shopTab:'基本情報',
+    saving:false, toast:'', _tt:null,
+    intro:'北新地の超一等地にある優良店★時給保証＆指名も付きやすい環境で、みんな働きやすいですよ！',
+    save(){ this.saving=true; setTimeout(()=>{ this.saving=false; this.showToast('保存しました — フロントに即時反映されます'); }, 700); },
+    showToast(m){ this.toast=m; clearTimeout(this._tt); this._tt=setTimeout(()=>this.toast='', 2800); },
+    titles:{ dash:'ダッシュボード', shops:'店舗・女性求人管理', shopEdit:'店舗を編集：Club LUMINA', menJobs:'男性スタッフ求人管理', menJobEdit:'男性求人を編集', apps:'応募管理', news:'お知らせ管理', inq:'お問い合わせ管理', masters:'マスタ管理', settings:'サイト設定' },
+    dates:[
+      {label:'今日', count:38},{label:'明日', count:41},{label:'明後日', count:35},{label:'6/14(日)', count:12},{label:'6/15(月)', count:33},
+    ],
+    shops:[
+      {img:'assets/img/shop/shop-01.jpg', name:'Club LUMINA', genre:'会員制クラブ', area:'北新地', wage:'8,000', urgent:false, pickup:true, taiken:true, appCount:12, pub:true},
+      {img:'assets/img/shop/shop-04.jpg', name:'Lounge AILE', genre:'ラウンジ', area:'北新地', wage:'5,500', urgent:false, pickup:true, taiken:true, appCount:8, pub:true},
+      {img:'assets/img/shop/shop-06.jpg', name:'CLUB ZÉRO', genre:'キャバクラ', area:'ミナミ', wage:'6,500', urgent:false, pickup:false, taiken:true, appCount:6, pub:true},
+      {img:'assets/img/shop/shop-03.jpg', name:'Club Étoile', genre:'会員制クラブ', area:'北新地', wage:'7,500', urgent:true, pickup:false, taiken:false, appCount:4, pub:true},
+      {img:'assets/img/shop/shop-10.jpg', name:'Lounge SaWa', genre:'ラウンジ', area:'北新地', wage:'5,000', urgent:true, pickup:false, taiken:true, appCount:3, pub:true},
+      {img:'assets/img/shop/shop-07.jpg', name:'Bar Lumière', genre:'ガールズバー', area:'北新地', wage:'3,000', urgent:false, pickup:false, taiken:true, appCount:2, pub:true},
+      {img:'assets/img/shop/shop-05.jpg', name:'Snack はなれ', genre:'スナック', area:'北新地', wage:'2,500', urgent:false, pickup:false, taiken:false, appCount:1, pub:false},
+      {img:'assets/img/shop/shop-09.jpg', name:'Concept Cafe Lily', genre:'コンカフェ', area:'梅田', wage:'2,200', urgent:false, pickup:false, taiken:false, appCount:0, pub:false},
+    ],
+    apps:[
+      {id:1, at:'今日 14:02', shop:'Club LUMINA', name:'はな様', age:22, tel:'090-1234-xxxx', pref:'LINE', day:'今週中', st:'未対応', memo:''},
+      {id:2, at:'今日 12:31', shop:'Lounge AILE', name:'みゆ様', age:25, tel:'080-2345-xxxx', pref:'電話', day:'今日', st:'未対応', memo:''},
+      {id:3, at:'今日 11:24', shop:'CLUB ZÉRO', name:'りこ様', age:21, tel:'070-3456-xxxx', pref:'SMS', day:'相談', st:'未対応', memo:''},
+      {id:4, at:'昨日 23:50', shop:'Club LUMINA', name:'あやか様', age:27, tel:'090-4567-xxxx', pref:'LINE', day:'明日', st:'連絡済', memo:'6/13 20時 体入'},
+      {id:5, at:'昨日 21:18', shop:'Lounge SaWa', name:'ゆい様', age:24, tel:'080-5678-xxxx', pref:'LINE', day:'今週中', st:'体入確定', memo:'6/14 21時'},
+      {id:6, at:'6/9 22:05', shop:'Club Étoile', name:'さき様', age:23, tel:'090-6789-xxxx', pref:'電話', day:'相談', st:'入店', memo:'6/8 本入店'},
+    ],
+    menJobs:[
+      {shop:'Club LUMINA', type:'黒服（フロアスタッフ）', title:'黒服（フロア責任者候補）', emp:'正社員', pay:'月給 35万円〜50万円', pub:true, apps:4},
+      {shop:'CLUB ZÉRO', type:'ホールスタッフ（ボーイ）', title:'ホールスタッフ（未経験歓迎）', emp:'正社員', pay:'月給 28万円〜', pub:true, apps:2},
+      {shop:'Lounge AILE', type:'送りドライバー', title:'送りドライバー（週2日〜）', emp:'アルバイト', pay:'日給 1.2万円〜', pub:false, apps:0},
+    ],
+    mj:{ shop:'Club LUMINA', type:'黒服（フロアスタッフ）', title:'黒服（フロア責任者候補）', emp:'正社員', payType:'月給', payMin:'35', payMax:'50',
+         badges:['幹部候補','寮完備','日払いOK'], pub:'公開' },
+    mjFeatures:[
+      {n:'寮・社宅完備', on:true},{n:'日払いOK', on:true},{n:'賄いあり', on:true},{n:'学歴不問', on:true},{n:'未経験歓迎', on:true},
+      {n:'昇給随時', on:true},{n:'幹部候補', on:true},{n:'スーツ貸与', on:true},{n:'週休2日相談可', on:false},{n:'Wワーク可', on:false},{n:'短期OK', on:false},{n:'独立支援あり', on:true},
+    ],
+    mjUnit(){ return this.mj.payType==='時給' ? '円' : '万円'; },
+    mjPayLabel(){
+      const u = this.mjUnit();
+      if(!this.mj.payMin) return '（給与未入力）';
+      return this.mj.payType+' '+this.mj.payMin+u+'〜'+(this.mj.payMax ? this.mj.payMax+u : '');
+    },
+    newsList:[
+      {d:'2026.06.10', cat:'新着店舗', t:'北新地エリアに会員制クラブ3店舗が新たに掲載されました', pub:true},
+      {d:'2026.06.05', cat:'お知らせ', t:'夏の体験入店キャンペーンを開始しました（対象店舗多数）', pub:true},
+      {d:'2026.05.28', cat:'コラム', t:'はじめてのナイトワーク、面接・体入でよくある質問まとめ', pub:true},
+      {d:'2026.05.20', cat:'新着店舗', t:'ミナミエリアのキャバクラ・ガールズバー5店舗を掲載開始', pub:true},
+      {d:'—', cat:'コラム', t:'（下書き）体入時給の相場を業種別に解説', pub:false},
+    ],
+    features:[
+      {n:'即日体入OK', on:true},{n:'全額日払い', on:true},{n:'未経験歓迎', on:true},{n:'送りあり', on:true},{n:'ノルマなし', on:true},
+      {n:'体入時給保証', on:true},{n:'ヘアメイク無料', on:true},{n:'衣装貸出あり', on:true},{n:'週1日〜OK', on:true},{n:'終電上がりOK', on:true},
+      {n:'寮・住宅補助', on:false},{n:'私服OK', on:false},{n:'30代活躍', on:false},{n:'ママ活躍中', on:false},
+    ],
+    shopFaqs:[
+      {q:'未経験でも働けますか？', a:'はい、在籍キャストの約7割が未経験スタートです。研修制度と先輩キャストのサポートがあるので、初めての方も安心してスタートできます。'},
+      {q:'体験入店だけでも大丈夫ですか？', a:'もちろん大丈夫です。お店の雰囲気を見てから判断していただけます。'},
+    ],
+    stCls(st){
+      return { '未対応':'b-prog', '連絡済':'b-new', '体入確定':'b-done', '入店':'b-pub', '不採用・辞退':'b-ng' }[st] || 'b-draft';
+    },
+  }
+}
+</script>
+</body>
+</html>
+</content>

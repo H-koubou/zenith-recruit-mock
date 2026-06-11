@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENITH｜大阪・北新地のナイトワーク求人 - 即日体験入店・全額日払い</title>
+<meta name="description" content="大阪・北新地／ミナミ／梅田の優良店だけを厳選したナイトワーク求人サイト。即日体験入店OK・全額日払い・未経験歓迎。あなたに合うお店が見つかります。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        pink: '#EF7299', pinkdeep: '#E14C7E', pinkdark: '#C73A6A',
+        pinkpale: '#FDF0F5', pinkline: '#F6CBDB',
+        mint: '#3EC9B0', mintpale: '#EAF9F6',
+        ink: '#3A3A3A', sub: '#888888', line: '#E8E8E8', graybg: '#F5F4F4',
+      },
+      fontWeight: { 500:'500', 700:'700', 900:'900' },
+      maxWidth: { col: '720px' },
+    }
+  }
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  :root{ --pink:#EF7299; --pinkdeep:#E14C7E; }
+  *{ -webkit-font-smoothing:antialiased; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Noto Sans JP',sans-serif; color:#3A3A3A; background:#fff; font-size:14px; }
+  ::selection{ background:var(--pink); color:#fff; }
+  [x-cloak]{ display:none!important; }
+
+  /* subtle reveal */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* section heading like reference: centered text with side rules */
+  .sec-title{ display:flex; align-items:center; gap:18px; }
+  .sec-title::before,.sec-title::after{ content:''; height:1px; flex:1; background:#E4E4E4; }
+
+  .btn-cta{ background:linear-gradient(180deg,#F2789F,#E14C7E); color:#fff; box-shadow:0 3px 10px -3px rgba(225,76,126,.5); transition:.25s; }
+  .btn-cta:hover{ opacity:.9; transform:translateY(-1px); }
+
+  .shopcard{ transition:.25s; }
+  .shopcard:hover{ box-shadow:0 8px 22px -10px rgba(225,76,126,.35); border-color:#F6CBDB; }
+
+  .tagchip{ transition:.2s; }
+  .tagchip:hover{ background:var(--pinkdeep); color:#fff; border-color:var(--pinkdeep); }
+
+  .datebox{ transition:.2s; }
+  .datebox:hover{ border-color:var(--pinkdeep); background:#FDF0F5; }
+
+  .arealink{ color:#3A3A3A; }
+  .arealink:hover{ color:var(--pinkdeep); text-decoration:underline; }
+
+  /* hero deco: hearts & sparkles */
+  .deco{ position:absolute; pointer-events:none; }
+  @keyframes twinkle{ 0%,100%{ opacity:.85; transform:scale(1)} 50%{ opacity:.25; transform:scale(.7)} }
+  .tw{ animation:twinkle 2.6s ease-in-out infinite; }
+  .tw2{ animation:twinkle 3.4s ease-in-out 1.2s infinite; }
+
+  /* hero model: melt into pink bg (radial mask) */
+  .hero-model{ -webkit-mask-image:radial-gradient(115% 95% at 50% 42%,#000 52%,transparent 78%); mask-image:radial-gradient(115% 95% at 50% 42%,#000 52%,transparent 78%); }
+  .glow{ position:absolute; border-radius:9999px; filter:blur(28px); background:rgba(255,255,255,.6); }
+  .bokeh{ position:absolute; border-radius:9999px; background:radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 68%); pointer-events:none; }
+  @keyframes drift{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-9px) } }
+  .drift{ animation:drift 6s ease-in-out infinite; }
+
+  /* keep corner fold like reference */
+  .keep-corner{ position:absolute; top:0; right:0; width:0; height:0; border-style:solid; border-width:0 34px 34px 0; border-color:transparent #F8D3E0 transparent transparent; }
+</style>
+</head>
+<body x-data="site()" :class="{ 'overflow-hidden': menu }">
+
+<!-- ============ HEADER ============ -->
+<header class="bg-white border-b border-line sticky top-0 z-50">
+  <div class="max-w-[1080px] mx-auto px-4 h-[58px] flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5">
+      <img src="assets/logo/logo.svg" alt="ZENITH" class="h-10 w-auto">
+      <span class="leading-tight">
+        <span class="block text-[10px] text-sub">大阪のナイトワーク求人</span>
+        <span class="block text-[13px] font-900 tracking-wide text-ink">ZENITH<span class="text-pinkdeep">求人</span></span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-[12px] font-500 text-ink" aria-label="グローバルナビゲーション">
+      <a href="jobs.html" class="hover:text-pinkdeep transition">求人を探す</a>
+      <a href="guide.html" class="hover:text-pinkdeep transition">はじめての方へ</a>
+      <a href="taiken.html" class="hover:text-pinkdeep transition">体験入店とは</a>
+      <a href="genres.html" class="hover:text-pinkdeep transition">業種解説</a>
+      <a href="news.html" class="hover:text-pinkdeep transition">お知らせ</a>
+      <a href="shops.html" class="hover:text-pinkdeep transition">店舗様へ</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-700 text-[#06C755] border border-[#06C755] rounded px-3 py-1.5 hover:bg-[#06C755] hover:text-white transition">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.69 2 10.23c0 4.07 3.58 7.48 8.42 8.12.33.07.78.22.89.5.1.26.07.66.03.92l-.14.86c-.04.26-.2 1.02.89.56s5.9-3.48 8.05-5.95C21.6 13.6 22 11.97 22 10.23 22 5.69 17.52 2 12 2z"/></svg>
+        LINE相談
+      </a>
+      <button @click="menu=true" class="flex flex-col items-center justify-center w-12 h-10 text-pinkdeep" aria-label="メニュー">
+        <svg width="20" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18M1 7h18M1 13h18"/></svg>
+        <span class="text-[9px] font-700 mt-0.5">MENU</span>
+      </button>
+    </div>
+  </div>
+  <!-- area strip -->
+  <div class="bg-pinkdeep">
+    <div class="max-w-[1080px] mx-auto px-2 flex items-center overflow-x-auto">
+      <a href="#" class="whitespace-nowrap text-white text-[12px] font-700 px-4 py-2 bg-white/15">北新地</a>
+      <a href="#" class="whitespace-nowrap text-white/90 text-[12px] px-4 py-2 hover:bg-white/10 transition">ミナミ</a>
+      <a href="#" class="whitespace-nowrap text-white/90 text-[12px] px-4 py-2 hover:bg-white/10 transition">梅田</a>
+      <a href="#" class="whitespace-nowrap text-white/90 text-[12px] px-4 py-2 hover:bg-white/10 transition">京橋</a>
+      <a href="#" class="whitespace-nowrap text-white/90 text-[12px] px-4 py-2 hover:bg-white/10 transition">天王寺</a>
+      <a href="#" class="whitespace-nowrap text-white/90 text-[12px] px-4 py-2 hover:bg-white/10 transition">十三</a>
+      <a href="#" class="whitespace-nowrap text-white/90 text-[12px] px-4 py-2 hover:bg-white/10 transition">その他大阪</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE/FULL MENU ============ -->
+<div x-show="menu" x-transition.opacity x-cloak class="fixed inset-0 z-[60] bg-black/40" @click.self="menu=false">
+  <div class="absolute right-0 top-0 bottom-0 w-[300px] bg-white overflow-y-auto" x-show="menu" x-transition:enter="transition .25s" x-transition:enter-start="translate-x-8 opacity-0">
+    <div class="flex justify-between items-center px-5 py-4 border-b border-line">
+      <img src="assets/logo/logo.svg" alt="ZENITH" class="h-9">
+      <button @click="menu=false" class="text-sub p-1" aria-label="閉じる"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l14 14M18 4L4 18"/></svg></button>
+    </div>
+    <nav class="text-[13px] font-500 py-2">
+      <a href="index.html" class="block px-5 py-3 bg-pinkpale text-pinkdeep font-700">トップページ</a>
+      <a href="jobs.html" class="block px-5 py-3 hover:bg-pinkpale transition">求人を探す</a>
+      <a href="keep.html" class="block px-5 py-3 hover:bg-pinkpale transition">キープした求人</a>
+      <a href="history.html" class="block px-5 py-3 hover:bg-pinkpale transition">閲覧履歴</a>
+      <a href="guide.html" class="block px-5 py-3 hover:bg-pinkpale transition">はじめての方へ（ご利用ガイド）</a>
+      <a href="taiken.html" class="block px-5 py-3 hover:bg-pinkpale transition">体験入店とは</a>
+      <a href="genres.html" class="block px-5 py-3 hover:bg-pinkpale transition">業種解説</a>
+      <a href="news.html" class="block px-5 py-3 hover:bg-pinkpale transition">お知らせ</a>
+      <a href="shops.html" class="block px-5 py-3 hover:bg-pinkpale transition">店舗様へ（掲載のご案内）</a>
+      <a href="men.html" class="block px-5 py-3 hover:bg-pinkpale transition"><span class="text-[#2D7DE0] font-700">♂ 黒服・男性スタッフ求人</span></a>
+      <a href="company.html" class="block px-5 py-3 hover:bg-pinkpale transition">運営者情報</a>
+      <a href="contact.html" class="block px-5 py-3 hover:bg-pinkpale transition">お問い合わせ</a>
+    </nav>
+    <div class="p-5">
+      <a href="#search" @click="menu=false" class="btn-cta block text-center text-[13px] font-700 py-3 rounded">求人を探す</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative overflow-hidden" style="background:radial-gradient(circle at 88% 10%, rgba(255,255,255,.55), transparent 36%),radial-gradient(circle at 6% 88%, rgba(255,255,255,.4), transparent 30%),linear-gradient(135deg,#FADCE8 0%,#F6C5D8 48%,#F0A9C6 100%)">
+  <!-- bokeh -->
+  <span class="bokeh drift" style="width:120px;height:120px;top:6%;left:40%;opacity:.45"></span>
+  <span class="bokeh" style="width:58px;height:58px;top:62%;left:5%;opacity:.5"></span>
+  <span class="bokeh drift" style="width:36px;height:36px;top:20%;left:11%;opacity:.65"></span>
+  <span class="bokeh" style="width:90px;height:90px;bottom:8%;right:6%;opacity:.3"></span>
+  <!-- sparkles -->
+  <span class="deco tw text-white text-lg" style="top:11%;left:6%">✦</span>
+  <span class="deco tw2 text-white text-xs" style="top:33%;left:21%">✦</span>
+  <span class="deco tw text-white/90 text-sm" style="top:13%;right:33%">✦</span>
+  <span class="deco tw2 text-white/80 text-lg" style="bottom:40%;right:3%">✦</span>
+  <span class="deco tw text-pinkdeep/25 text-xl" style="bottom:28%;left:2%">♥</span>
+
+  <div class="max-w-col mx-auto px-4 relative">
+    <div class="relative">
+      <!-- model photo: 3人ドレス（コピーエリア下端に揃え、検索カードへ少し重ねる） -->
+      <div class="absolute right-[-16px] sm:right-0 top-0 bottom-[-30px] w-[58%] sm:w-[54%] pointer-events-none flex items-end justify-end z-0">
+        <img src="assets/img/kyaba/78691d31.jpg" alt="" class="hero-model w-full max-h-full object-contain object-bottom">
+      </div>
+
+    <div class="relative py-9 sm:py-12 w-[62%] sm:w-[58%]">
+      <div class="flex flex-wrap gap-1.5">
+        <span class="bg-white/95 text-pinkdeep text-[10px] sm:text-[11px] font-900 rounded-full px-3 py-1 shadow-sm">即日全額日払い</span>
+        <span class="bg-white/95 text-pinkdeep text-[10px] sm:text-[11px] font-900 rounded-full px-3 py-1 shadow-sm">未経験歓迎</span>
+      </div>
+      <h1 class="mt-4 text-[17px] sm:text-[24px] font-900 leading-snug text-[#5A3A47]" style="text-shadow:0 1px 0 #fff, 0 0 16px rgba(255,255,255,.9)">
+        大阪のナイトワーク求人なら
+      </h1>
+      <div class="relative mt-1.5 inline-block">
+        <span class="glow" style="inset:-14% -10%;opacity:.85"></span>
+        <p class="relative flex items-end gap-2">
+          <img src="assets/logo/logo.svg" alt="ZENITH" class="h-16 sm:h-[84px]">
+          <span class="text-pinkdark font-900 text-[30px] sm:text-[40px] leading-none tracking-wide" style="text-shadow:0 2px 0 #fff">求人</span>
+        </p>
+      </div>
+      <p class="mt-4 text-[11px] sm:text-[12px] text-[#83505F] font-700 leading-relaxed" style="text-shadow:0 1px 0 rgba(255,255,255,.7)">
+        北新地・ミナミ・梅田の優良店のみ掲載。<br>体験入店からはじめられます。
+      </p>
+    </div>
+
+    </div>
+
+    <!-- search card -->
+    <div id="search" class="relative z-10 pb-7">
+      <div class="bg-white rounded-lg shadow-[0_6px_20px_-8px_rgba(199,58,106,.4)] p-4 sm:p-5">
+        <p class="text-[12px] font-700 text-ink mb-3 flex items-center gap-1.5">
+          <svg width="14" height="14" fill="none" stroke="#E14C7E" stroke-width="2"><circle cx="6" cy="6" r="4.5"/><path d="M9.5 9.5l3.5 3.5" stroke-linecap="round"/></svg>
+          かんたん お仕事検索
+        </p>
+        <div class="grid sm:grid-cols-2 gap-2.5">
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-pinkdeep"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg></span>
+            <select class="w-full appearance-none border border-line rounded px-9 py-3 text-[13px] focus:border-pink focus:outline-none bg-white">
+              <option>エリアを選ぶ</option><option>北新地</option><option>ミナミ（難波・心斎橋）</option><option>梅田</option><option>京橋</option><option>天王寺・阿倍野</option><option>十三</option>
+            </select>
+            <svg class="absolute right-3.5 top-1/2 -translate-y-1/2 text-pinkdeep pointer-events-none" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 3l4.5 5L10 3"/></svg>
+          </div>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-pinkdeep"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M4 21V9l8-6 8 6v12h-6v-7h-4v7H4z"/></svg></span>
+            <select class="w-full appearance-none border border-line rounded px-9 py-3 text-[13px] focus:border-pink focus:outline-none bg-white">
+              <option>業種を選ぶ</option><option>キャバクラ</option><option>ラウンジ</option><option>会員制クラブ</option><option>ガールズバー</option><option>スナック</option><option>コンカフェ</option>
+            </select>
+            <svg class="absolute right-3.5 top-1/2 -translate-y-1/2 text-pinkdeep pointer-events-none" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 3l4.5 5L10 3"/></svg>
+          </div>
+        </div>
+        <a href="jobs.html" class="btn-cta mt-3 flex items-center justify-center gap-2 rounded py-3.5 text-[14px] font-700">
+          <span class="bg-white text-pinkdeep text-[11px] font-900 rounded px-2 py-0.5">219件ヒット</span>
+          この条件で探す
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h9M8 3l4.5 4L8 11"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 検索方法 4カード ============ -->
+<section class="border-b border-line bg-white">
+  <div class="max-w-col mx-auto px-4 py-4 grid grid-cols-4 gap-2">
+    <a href="#area" class="datebox border border-line rounded text-center py-3 px-1">
+      <svg class="mx-auto text-pinkdeep" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+      <span class="block text-[11px] font-700 mt-1.5">エリア<span class="hidden sm:inline">から探す</span></span>
+    </a>
+    <a href="#genre" class="datebox border border-line rounded text-center py-3 px-1">
+      <svg class="mx-auto text-pinkdeep" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 21V9l8-6 8 6v12h-6v-7h-4v7H4z"/></svg>
+      <span class="block text-[11px] font-700 mt-1.5">業種<span class="hidden sm:inline">から探す</span></span>
+    </a>
+    <a href="#wage" class="datebox border border-line rounded text-center py-3 px-1">
+      <svg class="mx-auto text-pinkdeep" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm-1-5h2v-1h1a2.5 2.5 0 0 0 0-5h-4a.5.5 0 0 1 0-1h5V8h-2V7h-2v1h-1a2.5 2.5 0 0 0 0 5h4a.5.5 0 0 1 0 1h-5v2h2v1z"/></svg>
+      <span class="block text-[11px] font-700 mt-1.5">時給<span class="hidden sm:inline">から探す</span></span>
+    </a>
+    <a href="#tags" class="datebox border border-line rounded text-center py-3 px-1">
+      <svg class="mx-auto text-pinkdeep" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="block text-[11px] font-700 mt-1.5">こだわり<span class="hidden sm:inline">で探す</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 即日体入できる日から探す ============ -->
+<section id="taiken" class="bg-white">
+  <div class="max-w-col mx-auto px-4 pt-7">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-[14px] font-700">即日体入できる日から探す</h2>
+      <a href="taiken.html" class="text-[11px] text-pinkdeep font-500 flex items-center gap-1">
+        <span class="w-3.5 h-3.5 rounded-full bg-pinkdeep text-white grid place-items-center text-[9px] font-900">?</span>即日体入って？
+      </a>
+    </div>
+    <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+      <template x-for="(d,i) in dates" :key="i">
+        <a href="#" class="datebox border border-line rounded text-center py-2">
+          <span class="block text-[11px] font-700" x-text="d.label"></span>
+          <span class="block text-[13px] font-900 text-pinkdeep mt-0.5"><span x-text="d.count"></span><span class="text-[10px] font-700">件</span></span>
+        </a>
+      </template>
+    </div>
+
+    <!-- 即日体入バナー -->
+    <a href="#" class="relative block mt-4 rounded-lg overflow-hidden" style="background:linear-gradient(100deg,#F7BBD0,#F297B8 55%,#EE7FA9)">
+      <span class="deco tw text-white/90 text-sm" style="top:12%;left:36%">✦</span>
+      <span class="deco tw2 text-white/80 text-xs" style="bottom:18%;left:55%">✦</span>
+      <span class="deco tw text-white/70 text-lg" style="top:20%;right:6%">✦</span>
+      <div class="text-center px-4 py-4 sm:py-5">
+        <p class="text-white text-[10px] sm:text-[11px] font-700 tracking-wider">今日、今からでも大丈夫♪</p>
+        <p class="text-white font-900 text-[22px] sm:text-[28px] leading-tight drop-shadow-[0_1px_2px_rgba(199,58,106,.4)]">即日体入<span class="text-[15px] sm:text-[19px]">♥</span>情報</p>
+        <p class="inline-block bg-white text-pinkdeep text-[10px] sm:text-[11px] font-900 rounded-full px-4 py-1 mt-1.5">即日体入OKのお店をCHECK!!</p>
+      </div>
+    </a>
+
+    <!-- フリーワード + タグ -->
+    <div id="tags" class="mt-5">
+      <div class="flex">
+        <input type="text" placeholder="フリーワード検索" class="flex-1 border border-line rounded-l px-3.5 py-2.5 text-[13px] focus:border-pink focus:outline-none">
+        <button class="btn-cta rounded-r px-4" aria-label="検索"><svg width="15" height="15" fill="none" stroke="#fff" stroke-width="2"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5l3.5 3.5" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="flex flex-wrap gap-1.5 mt-2.5">
+        <template x-for="t in tags" :key="t">
+          <a href="#" class="tagchip text-[11px] font-500 text-pinkdeep border border-pinkline bg-pinkpale rounded px-2.5 py-1" x-text="'#'+t"></a>
+        </template>
+      </div>
+    </div>
+
+    <!-- はじめての方バナー -->
+    <a id="first" href="guide.html" class="relative block mt-5 rounded-lg border-2 border-mint bg-mintpale overflow-hidden">
+      <div class="px-5 py-4 text-center">
+        <p class="inline-flex items-center gap-1.5 text-[11px] font-700 text-mint">
+          <span class="w-4 h-4 rounded-full bg-mint text-white grid place-items-center text-[10px] font-900">!</span>
+          ZENITH求人って？
+        </p>
+        <p class="text-[18px] sm:text-[20px] font-900 text-[#2BA38F] mt-0.5">はじめての方はこちら</p>
+      </div>
+      <span class="absolute right-4 top-1/2 -translate-y-1/2 text-mint"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 3l7 6-7 6"/></svg></span>
+    </a>
+
+    <!-- 信頼ブロック -->
+    <div class="mt-5 border-2 border-pinkline rounded-lg bg-white">
+      <div class="flex items-center gap-3 px-4 pt-4">
+        <span class="w-10 h-10 rounded-full bg-pinkpale grid place-items-center flex-none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#E14C7E"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </span>
+        <p class="text-[12px] font-700 leading-relaxed">ZENITHでは<br class="sm:hidden"><span class="text-pinkdeep">厳しい審査を通ったお店のみ</span>を掲載しています</p>
+      </div>
+      <button class="w-full flex items-center justify-center gap-2 text-[11px] font-500 text-pinkdeep border border-pinkline rounded mx-4 my-3 py-2" style="width:calc(100% - 2rem)">
+        審査基準と相談窓口はこちら
+        <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3l3 4 3-4"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ アクセス急上昇中 ============ -->
+<section class="bg-white">
+  <div class="max-w-col mx-auto px-4 pt-9">
+    <h2 class="sec-title text-[15px] font-700 justify-center"><span>アクセス急上昇中</span></h2>
+    <div class="grid sm:grid-cols-2 gap-3 mt-4">
+      <template x-for="(s,i) in hotShops" :key="i">
+        <a href="shop.html" class="shopcard relative flex border border-line rounded overflow-hidden bg-white">
+          <span class="keep-corner"></span>
+          <svg class="absolute top-[3px] right-[3px] z-10" width="13" height="13" viewBox="0 0 24 24" fill="#E14C7E"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>
+          <img :src="s.img" :alt="s.name" class="w-[122px] h-[108px] object-cover flex-none">
+          <div class="p-2.5 min-w-0">
+            <h3 class="text-[13px] font-700 text-pinkdeep leading-tight truncate" x-text="s.name"></h3>
+            <p class="text-[9px] text-sub" x-text="s.kana"></p>
+            <p class="text-[10px] font-700 mt-0.5"><span x-text="s.genre"></span> ／ <span x-text="s.area"></span></p>
+            <p class="text-[10px] text-sub leading-snug mt-1 line-clamp-2" x-text="s.desc"></p>
+            <p class="text-[11px] font-900 text-pinkdeep mt-1">体入時給 <span class="text-[13px]" x-text="s.wage"></span>円〜</p>
+          </div>
+        </a>
+      </template>
+    </div>
+    <a href="jobs.html" class="mt-4 mx-auto flex items-center justify-between max-w-[340px] border border-line rounded px-5 py-2.5 text-[12px] font-500 hover:border-pinkdeep hover:text-pinkdeep transition">
+      アクセス急上昇のお店をCHECK
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 2l5 4-5 4"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 今週急募のお店 ============ -->
+<section class="bg-white">
+  <div class="max-w-col mx-auto px-4 pt-9">
+    <h2 class="sec-title text-[15px] font-700 justify-center"><span>今週急募のお店</span></h2>
+    <div class="space-y-3 mt-4">
+      <template x-for="(s,i) in urgentShops" :key="i">
+        <a href="shop.html" class="shopcard relative flex border border-line rounded overflow-hidden bg-white">
+          <span class="keep-corner"></span>
+          <svg class="absolute top-[3px] right-[3px] z-10" width="13" height="13" viewBox="0 0 24 24" fill="#E14C7E"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>
+          <img :src="s.img" :alt="s.name" class="w-[136px] sm:w-[180px] h-[120px] object-cover flex-none">
+          <div class="p-3 min-w-0 flex-1">
+            <div class="flex flex-wrap gap-1 mb-1">
+              <template x-for="b in s.badges" :key="b">
+                <span class="text-[9px] font-700 text-pinkdeep bg-pinkpale border border-pinkline rounded px-1.5 py-[1px]" x-text="b"></span>
+              </template>
+            </div>
+            <h3 class="text-[14px] font-700 text-pinkdeep leading-tight" x-text="s.name"></h3>
+            <p class="text-[10px] font-700 mt-0.5"><span x-text="s.genre"></span> ／ <span x-text="s.area"></span></p>
+            <p class="text-[11px] text-sub leading-snug mt-1 line-clamp-2" x-text="s.desc"></p>
+            <p class="text-[11px] font-900 text-pinkdeep mt-1">体入時給 <span class="text-[15px]" x-text="s.wage"></span>円〜</p>
+          </div>
+        </a>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 業種から探す ============ -->
+<section id="genre" class="bg-white">
+  <div class="max-w-col mx-auto px-4 pt-9">
+    <h2 class="sec-title text-[15px] font-700 justify-center"><span>業種から探す</span></h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4">
+      <template x-for="g in genres" :key="g.name">
+        <a href="#" class="datebox border border-line rounded px-3.5 py-3 flex items-center justify-between">
+          <span>
+            <span class="block text-[12px] font-700" x-text="g.name"></span>
+            <span class="block text-[10px] text-sub mt-0.5" x-text="g.desc"></span>
+          </span>
+          <span class="text-[11px] font-900 text-pinkdeep whitespace-nowrap">(<span x-text="g.count"></span>)</span>
+        </a>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 人気エリア ============ -->
+<section id="area" class="bg-graybg mt-9">
+  <div class="max-w-col mx-auto px-4 py-8">
+    <h2 class="text-center text-[15px] font-700 text-pinkdeep flex items-center justify-center gap-1.5">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5l3.5 3.5" stroke-linecap="round"/></svg>
+      人気エリアから求人を探す
+    </h2>
+    <div class="mt-5">
+      <h3 class="text-[13px] font-700 text-pinkdeep">大阪市内</h3>
+      <a href="#" class="arealink inline-block text-[12px] font-700 mt-2">大阪府全てのエリア(167)</a>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 mt-2.5 text-[12px]">
+        <a href="#" class="arealink">北新地(40)</a>
+        <a href="#" class="arealink">ミナミ(37)</a>
+        <a href="#" class="arealink">梅田・キタ(12)</a>
+        <a href="#" class="arealink">京橋(17)</a>
+        <a href="#" class="arealink">十三(5)</a>
+        <a href="#" class="arealink">西中島(6)</a>
+        <a href="#" class="arealink">天王寺・阿倍野(8)</a>
+        <a href="#" class="arealink">天満(6)</a>
+        <a href="#" class="arealink">江坂・石橋(6)</a>
+      </div>
+    </div>
+    <div class="mt-6">
+      <h3 class="text-[13px] font-700 text-pinkdeep">大阪府下</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 mt-2.5 text-[12px]">
+        <a href="#" class="arealink">布施・八尾(6)</a>
+        <a href="#" class="arealink">堺東・岸和田(10)</a>
+        <a href="#" class="arealink">茨木・高槻(5)</a>
+        <a href="#" class="arealink">香里園・守口(4)</a>
+        <a href="#" class="arealink">弁天町・九条(5)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 体入時給から探す ============ -->
+<section id="wage" class="bg-white">
+  <div class="max-w-col mx-auto px-4 pt-9">
+    <h2 class="sec-title text-[15px] font-700 justify-center"><span>体入時給から探す</span></h2>
+    <div class="flex flex-wrap justify-center gap-2 mt-4">
+      <a href="#" class="tagchip text-[12px] font-500 border border-line rounded-full px-4 py-1.5">時給2,000円〜(132)</a>
+      <a href="#" class="tagchip text-[12px] font-500 border border-line rounded-full px-4 py-1.5">時給3,000円〜(85)</a>
+      <a href="#" class="tagchip text-[12px] font-500 border border-line rounded-full px-4 py-1.5">時給4,000円〜(51)</a>
+      <a href="#" class="tagchip text-[12px] font-500 border border-line rounded-full px-4 py-1.5">時給5,000円〜(28)</a>
+      <a href="#" class="tagchip text-[12px] font-500 border border-line rounded-full px-4 py-1.5">時給7,000円〜(9)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ご利用の流れ ============ -->
+<section id="flow" class="bg-white">
+  <div class="max-w-col mx-auto px-4 pt-9">
+    <h2 class="sec-title text-[15px] font-700 justify-center"><span>ご利用の流れ</span></h2>
+    <ol class="mt-4 space-y-2.5">
+      <template x-for="(f,i) in flow" :key="i">
+        <li class="flex items-start gap-3 border border-line rounded px-4 py-3">
+          <span class="w-7 h-7 rounded-full bg-pinkdeep text-white text-[12px] font-900 grid place-items-center flex-none mt-0.5" x-text="i+1"></span>
+          <div>
+            <h3 class="text-[13px] font-700" x-text="f.title"></h3>
+            <p class="text-[11px] text-sub leading-relaxed mt-0.5" x-text="f.desc"></p>
+          </div>
+        </li>
+      </template>
+    </ol>
+    <a href="#search" class="btn-cta mt-4 flex items-center justify-center gap-2 rounded py-3.5 text-[14px] font-700 max-w-[340px] mx-auto">
+      さっそく求人を探す
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h9M8 3l4.5 4L8 11"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 店舗様へ ============ -->
+<section id="shops" class="bg-white">
+  <div class="max-w-col mx-auto px-4 pt-9">
+    <a href="shops.html" class="relative block rounded-lg overflow-hidden" style="background:linear-gradient(100deg,#C73A6A,#E14C7E)">
+      <span class="deco tw text-white/50 text-sm" style="top:18%;left:8%">✦</span>
+      <span class="deco tw2 text-white/40 text-xs" style="bottom:22%;right:12%">✦</span>
+      <div class="px-5 py-5 text-center text-white">
+        <p class="text-[11px] font-700 tracking-widest opacity-90">SHOP OWNER</p>
+        <p class="text-[18px] sm:text-[20px] font-900 mt-0.5">求人掲載をご希望の店舗様へ</p>
+        <p class="text-[11px] opacity-90 mt-1">掲載のご相談・お見積りはお気軽にどうぞ</p>
+        <span class="inline-block bg-white text-pinkdeep text-[12px] font-700 rounded px-5 py-2 mt-2.5">掲載のご案内を見る</span>
+      </div>
+    </a>
+    <!-- 男性スタッフ求人バナー -->
+    <a href="men.html" class="relative block rounded-lg overflow-hidden mt-3" style="background:linear-gradient(100deg,#10151F,#1A2C45 70%,#2D7DE0)">
+      <div class="px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[10px] font-700 tracking-widest text-[#4A9EFF]">MEN'S RECRUIT</p>
+          <p class="text-white font-900 text-[15px] mt-0.5">黒服・ボーイ・送りドライバー<span class="text-[11px] font-500 text-white/70 ml-1.5">男性スタッフ求人はこちら</span></p>
+        </div>
+        <svg class="flex-none text-[#4A9EFF]" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 2l6 6-6 6"/></svg>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ============ お知らせ ============ -->
+<section class="bg-white">
+  <div class="max-w-col mx-auto px-4 pt-9 pb-10">
+    <h2 class="sec-title text-[15px] font-700 justify-center"><span>お知らせ</span></h2>
+    <ul class="mt-4 border-t border-line">
+      <template x-for="(n,i) in news" :key="i">
+        <li class="border-b border-line">
+          <a href="news-detail.html" class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 py-3 group">
+            <time class="text-[11px] text-sub w-20 flex-none" x-text="n.date"></time>
+            <span class="text-[10px] font-700 text-pinkdeep bg-pinkpale rounded px-2 py-0.5 flex-none w-fit" x-text="n.tag"></span>
+            <span class="text-[12px] group-hover:text-pinkdeep transition" x-text="n.title"></span>
+          </a>
+        </li>
+      </template>
+    </ul>
+    <a href="news.html" class="mt-4 mx-auto flex items-center justify-between max-w-[340px] border border-line rounded px-5 py-2.5 text-[12px] font-500 hover:border-pinkdeep hover:text-pinkdeep transition">
+      お知らせ一覧を見る
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 2l5 4-5 4"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-graybg border-t border-line pb-24 sm:pb-8">
+  <div class="max-w-col mx-auto px-4 pt-8">
+    <div class="text-center">
+      <img src="assets/logo/logo.svg" alt="ZENITH" class="h-12 mx-auto">
+      <p class="text-[10px] text-sub mt-2">大阪・北新地のナイトワーク求人「ZENITH求人」</p>
+    </div>
+    <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-5 text-[11px] text-sub" aria-label="フッターナビゲーション">
+      <a href="guide.html" class="hover:text-pinkdeep">はじめての方へ</a>
+      <a href="taiken.html" class="hover:text-pinkdeep">体験入店とは</a>
+      <a href="genres.html" class="hover:text-pinkdeep">業種解説</a>
+      <a href="news.html" class="hover:text-pinkdeep">お知らせ</a>
+      <a href="shops.html" class="hover:text-pinkdeep">店舗様へ</a>
+      <a href="men.html" class="hover:text-pinkdeep">男性スタッフ求人</a>
+      <a href="company.html" class="hover:text-pinkdeep">運営者情報</a>
+      <a href="contact.html" class="hover:text-pinkdeep">お問い合わせ</a>
+      <a href="privacy.html" class="hover:text-pinkdeep">プライバシーポリシー</a>
+      <a href="terms.html" class="hover:text-pinkdeep">利用規約</a>
+    </nav>
+    <p class="text-center text-[10px] text-sub/80 mt-6">© 2026 ZENITH Inc. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ FLOATING (mobile bottom bar) ============ -->
+<div class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line px-3 py-2 flex gap-2">
+  <a href="#" class="flex-1 flex items-center justify-center gap-1.5 border border-[#06C755] text-[#06C755] font-700 text-[12px] py-2.5 rounded">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.69 2 10.23c0 4.07 3.58 7.48 8.42 8.12.33.07.78.22.89.5.1.26.07.66.03.92l-.14.86c-.04.26-.2 1.02.89.56s5.9-3.48 8.05-5.95C21.6 13.6 22 11.97 22 10.23 22 5.69 17.52 2 12 2z"/></svg>LINEで相談
+  </a>
+  <a href="#search" class="flex-1 btn-cta text-center font-700 text-[12px] py-2.5 rounded">求人を探す</a>
+</div>
+<!-- floating pills (desktop) -->
+<div class="hidden sm:flex fixed bottom-5 right-5 z-40 gap-2">
+  <a href="#" class="flex items-center gap-1.5 bg-white border border-line rounded-full px-4 py-2.5 text-[11px] font-700 shadow-md hover:border-pinkdeep hover:text-pinkdeep transition">
+    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="6.5" r="5"/><path d="M6.5 3.5v3l2 1.5"/></svg>閲覧履歴
+  </a>
+  <a href="#" class="flex items-center gap-1.5 bg-white border border-pinkline text-pinkdeep rounded-full px-4 py-2.5 text-[11px] font-700 shadow-md hover:bg-pinkpale transition">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>キープ求人
+  </a>
+</div>
+
+<script>
+function site(){
+  return {
+    menu:false,
+    dates:[
+      {label:'今日', count:38},{label:'明日', count:41},{label:'明後日', count:35},
+      {label:'6/14(日)', count:12},{label:'6/15(月)', count:33},{label:'6/16(火)', count:36},{label:'6/17(水)', count:34},
+    ],
+    tags:['北新地','日払い','未経験歓迎','私服OK','週1日〜OK','送りあり','ノルマなし','30代活躍','高時給','即日体入'],
+    hotShops:[
+      {img:'assets/img/shop/shop-01.jpg', name:'Club LUMINA（ルミナ）', kana:'ルミナ', genre:'会員制クラブ', area:'北新地', wage:'8,000', desc:'北新地の超一等地にある優良店★時給保証＆指名も付きやすい環境で、みんな働きやすいですよ！未経験者も大歓迎！'},
+      {img:'assets/img/shop/shop-04.jpg', name:'Lounge AILE（エール）', kana:'エール', genre:'ラウンジ', area:'北新地', wage:'5,500', desc:'初心者の人気＆先輩5名時給保証あり！月収100万円以上の子も★楽しく働ける雰囲気が自慢のお店です♪'},
+      {img:'assets/img/shop/shop-06.jpg', name:'CLUB ZÉRO（ゼロ）', kana:'ゼロ', genre:'キャバクラ', area:'ミナミ', wage:'6,500', desc:'ミナミエリアの人気店！ノルマなし・全額日払いOK。体入から気軽にスタートできます。週1日〜OK！'},
+      {img:'assets/img/shop/shop-08.jpg', name:'Girls Bar Muguet（ミュゲ）', kana:'ミュゲ', genre:'ガールズバー', area:'梅田', wage:'2,800', desc:'カウンター越しの気軽な接客♪私服OK・学生さん・フリーター活躍中！終電上がりも相談OKです。'},
+    ],
+    urgentShops:[
+      {img:'assets/img/shop/shop-03.jpg', name:'Club Étoile（エトワール）', genre:'会員制クラブ', area:'北新地', wage:'7,500', badges:['急募','時給保証','送りあり'], desc:'【急募】新規オープンにつきオープニングキャスト大募集！入店祝い金あり。落ち着いた客層で安心して働けます。'},
+      {img:'assets/img/shop/shop-10.jpg', name:'Lounge SaWa（サワ）', genre:'ラウンジ', area:'北新地', wage:'5,000', badges:['急募','未経験歓迎'], desc:'アットホームなお店で20〜30代が活躍中。ヘアメイク無料・衣装貸出あり。まずは体入でお店の雰囲気を見にきてください♪'},
+    ],
+    genres:[
+      {name:'キャバクラ', count:58, desc:'王道・高収入'},
+      {name:'ラウンジ', count:42, desc:'落ち着いた接客'},
+      {name:'会員制クラブ', count:25, desc:'上質・高時給'},
+      {name:'ガールズバー', count:31, desc:'気軽に働ける'},
+      {name:'スナック', count:18, desc:'アットホーム'},
+      {name:'コンカフェ', count:12, desc:'趣味を活かせる'},
+    ],
+    flow:[
+      {title:'求人を探す・お問い合わせ', desc:'気になるお店を見つけたら、Web・電話・LINEからお気軽にどうぞ。'},
+      {title:'ヒアリング・ご相談', desc:'希望の働き方・エリア・時給をお伺いして、ぴったりのお店をご提案します。'},
+      {title:'体験入店', desc:'まずは体入でお店の雰囲気をチェック。お給料は当日全額日払いです。'},
+      {title:'お仕事スタート', desc:'納得できたら本入店。あなたのペースで安心してスタートできます。'},
+    ],
+    news:[
+      {date:'2026.06.10', tag:'新着店舗', title:'北新地エリアに会員制クラブ3店舗が新たに掲載されました。'},
+      {date:'2026.06.05', tag:'お知らせ', title:'夏の体験入店キャンペーンを開始しました（対象店舗多数）。'},
+      {date:'2026.05.28', tag:'コラム', title:'はじめてのナイトワーク、面接・体入でよくある質問まとめ。'},
+    ],
+    init(){
+      const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:0.1});
+      this.$nextTick(()=>{ document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el)); });
+    }
+  }
+}
+</script>
+</body>
+</html>
+</content>
